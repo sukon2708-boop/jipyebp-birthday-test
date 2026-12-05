@@ -1,71 +1,1994 @@
+
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Happy Anniversary</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 
-  <!-- main style -->
-  <link rel="stylesheet" href="css/style.css" />
+<title>Christmas Wishlist</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+  box-sizing:border-box;
+  font-family:'Fahkwang',sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  background:#fff;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+  width:100vw;
+  height:100vh;
+
+  display:none;
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+.page.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn{
+  padding:14px 28px;
+  border-radius:28px;
+
+  font-size:18px;
+
+  cursor:pointer;
+
+  border:none;
+
+  transition:.25s ease;
+}
+
+.btn:active{
+  transform:scale(.92);
+}
+
+.btn-main{
+  background:#3e8b57;
+  color:#fff;
+}
+
+.btn-next{
+  background:#fff;
+  color:#000;
+  border:2px solid #000;
+}
+
+.btn-row{
+  display:flex;
+  gap:14px;
+  margin-top:12px;
+}
+
+
+/* =========================================================
+   PAGE 1
+========================================================= */
+
+.letter{
+  width:92%;
+  max-width:460px;
+
+  cursor:pointer;
+
+  animation:letterAppear .7s ease;
+}
+
+@keyframes letterAppear{
+
+  from{
+    opacity:0;
+    transform:scale(.88);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+.text{
+  color:#fff;
+  font-size:20px;
+  margin-top:6px;
+}
+
+
+/* =========================================================
+   POPUP
+========================================================= */
+
+.popup{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.65);
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  z-index:100;
+}
+
+.popup img{
+  width:92%;
+  max-width:500px;
+
+  animation:popupIn .5s cubic-bezier(.2,1.4,.4,1);
+}
+
+@keyframes popupIn{
+
+  0%{
+    opacity:0;
+    transform:scale(.15) rotate(-8deg);
+  }
+
+  70%{
+    transform:scale(1.05) rotate(2deg);
+  }
+
+  100%{
+    opacity:1;
+    transform:scale(1) rotate(0);
+  }
+
+}
+
+
+/* =========================================================
+   PAGE 2 - SCRATCH
+========================================================= */
+
+#page2{
+  position:relative;
+}
+
+
+/*
+  ซ่อน Scratch ทั้งหมดไว้ก่อน
+  ป้องกัน pic1.png แอบโผล่ระหว่างโหลด
+*/
+
+#scratchWrap{
+  position:relative;
+
+  width:92%;
+  max-width:460px;
+
+  visibility:hidden;
+}
+
+
+/*
+  รูปจริงอยู่ด้านล่าง
+*/
+
+#scratchImg{
+  width:100%;
+  display:block;
+
+  border-radius:6px;
+
+  animation:none;
+}
+
+
+/*
+  Canvas ปิดทับรูป
+*/
+
+#scratchCanvas{
+  position:absolute;
+
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  touch-action:none;
+
+  cursor:crosshair;
+}
+
+
+/* เมื่อขูดเสร็จ */
+
+#scratchWrap.finished #scratchImg{
+  animation:scratchResult .65s cubic-bezier(.2,1.5,.4,1);
+}
+
+@keyframes scratchResult{
+
+  0%{
+    transform:scale(1);
+  }
+
+  45%{
+    transform:scale(1.06) rotate(-1deg);
+  }
+
+  70%{
+    transform:scale(.98) rotate(1deg);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+
+}
+
+
+/*
+  ไม่ใช้ข้อความ "เก่งมาก"
+*/
+
+#successText{
+  display:none !important;
+}
+
+#nextScratch{
+  display:none;
+
+  margin-top:14px;
+
+  animation:buttonPop .6s cubic-bezier(.2,1.5,.4,1);
+}
+
+@keyframes buttonPop{
+
+  from{
+    opacity:0;
+    transform:translateY(20px) scale(.8);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+
+}
+
+
+/* =========================================================
+   SNOW CONTAINER
+========================================================= */
+
+#snowLayer{
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  overflow:hidden;
+
+  display:none;
+
+  z-index:50;
+}
+
+.snow{
+  position:absolute;
+
+  top:-20px;
+
+  color:#fff;
+
+  opacity:.8;
+
+  text-shadow:
+    0 0 5px rgba(255,255,255,.9);
+
+  animation:snowFall linear forwards;
+}
+
+@keyframes snowFall{
+
+  from{
+    transform:
+      translate3d(0,0,0)
+      rotate(0deg);
+
+    opacity:0;
+  }
+
+  15%{
+    opacity:.8;
+  }
+
+  to{
+    transform:
+      translate3d(var(--drift),110vh,0)
+      rotate(360deg);
+
+    opacity:.15;
+  }
+
+}
+
+
+/* =========================================================
+   PAGE 3
+========================================================= */
+
+#page3{
+  position:relative;
+
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #ffffff 0%,
+      #fffafb 45%,
+      #f7e9ed 100%
+    );
+}
+
+
+/* =========================================================
+   PAGE 3 TITLE
+========================================================= */
+
+.gift-title{
+  position:absolute;
+
+  top:6%;
+
+  width:100%;
+
+  text-align:center;
+
+  z-index:10;
+
+  animation:titleIn .9s cubic-bezier(.2,1.4,.4,1);
+}
+
+.gift-title-small{
+  display:block;
+
+  font-family:Georgia,serif;
+
+  font-style:italic;
+
+  font-size:26px;
+
+  color:#8f4d5c;
+
+  margin-bottom:-5px;
+}
+
+.gift-title-main{
+  display:block;
+
+  font-family:Georgia,serif;
+
+  font-weight:bold;
+
+  font-size:48px;
+
+  line-height:1;
+
+  color:#8c243a;
+
+  text-shadow:
+    0 2px 0 #fff,
+    0 5px 14px rgba(120,30,60,.15);
+}
+
+.gift-title-sub{
+  display:block;
+
+  margin-top:9px;
+
+  font-size:13px;
+
+  letter-spacing:1.5px;
+
+  color:#99606d;
+}
+
+@keyframes titleIn{
+
+  from{
+    opacity:0;
+    transform:translateY(-30px) scale(.85);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+
+}
+
+
+/* =========================================================
+   GIFT GAME
+========================================================= */
+
+.gift-game{
+  position:relative;
+
+  width:100%;
+  max-width:500px;
+
+  height:100%;
+
+  z-index:5;
+}
+
+
+/* =========================================================
+   CENTER RIBBON
+========================================================= */
+
+.gift-ribbon{
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:180px;
+  height:180px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,255,255,.95) 0%,
+      rgba(255,225,232,.5) 40%,
+      rgba(255,255,255,0) 72%
+    );
+
+  animation:ribbonPulse 3s ease-in-out infinite;
+
+  z-index:-1;
+}
+
+@keyframes ribbonPulse{
+
+  0%,100%{
+    transform:translate(-50%,-50%) scale(.8);
+    opacity:.55;
+  }
+
+  50%{
+    transform:translate(-50%,-50%) scale(1.15);
+    opacity:1;
+  }
+
+}
+
+
+/* =========================================================
+   GIFT
+========================================================= */
+
+.gift{
+  position:absolute;
+
+  width:135px;
+
+  cursor:pointer;
+
+  user-select:none;
+
+  transition:
+    transform .35s cubic-bezier(.2,1.5,.4,1),
+    opacity .35s ease,
+    filter .35s ease;
+
+  animation:giftFloat 3s ease-in-out infinite;
+}
+
+.gift img{
+  width:100%;
+
+  display:block;
+
+  filter:
+    drop-shadow(
+      0 12px 12px
+      rgba(80,30,40,.15)
+    );
+
+  transition:
+    filter .35s ease;
+}
+
+
+/* ตำแหน่งเหมือนภาพตัวอย่าง */
+
+.gift:nth-child(1){
+
+  left:7%;
+  top:29%;
+
+  animation-delay:0s;
+}
+
+.gift:nth-child(2){
+
+  right:7%;
+  top:29%;
+
+  animation-delay:.6s;
+}
+
+.gift:nth-child(3){
+
+  left:7%;
+  top:53%;
+
+  animation-delay:1.2s;
+}
+
+.gift:nth-child(4){
+
+  right:7%;
+  top:53%;
+
+  animation-delay:1.8s;
+}
+
+
+@keyframes giftFloat{
+
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-7px);
+  }
+
+}
+
+
+/* =========================================================
+   GIFT HOVER
+========================================================= */
+
+.gift:hover{
+
+  transform:
+    translateY(-8px)
+    scale(1.07);
+
+}
+
+.gift:hover img{
+
+  filter:
+    drop-shadow(
+      0 16px 20px
+      rgba(130,40,70,.25)
+    );
+
+}
+
+
+/* =========================================================
+   SELECTED GIFT
+========================================================= */
+
+.gift.selected{
+
+  animation:
+    selectedGift
+    .9s
+    cubic-bezier(.15,1.5,.35,1)
+    forwards;
+
+  z-index:20;
+}
+
+@keyframes selectedGift{
+
+  0%{
+    transform:scale(1);
+  }
+
+  25%{
+    transform:
+      scale(1.18)
+      rotate(-4deg);
+  }
+
+  45%{
+    transform:
+      scale(.92)
+      rotate(4deg);
+  }
+
+  65%{
+    transform:
+      scale(1.1)
+      rotate(-2deg);
+  }
+
+  100%{
+    transform:
+      scale(1.05)
+      rotate(0);
+  }
+
+}
+
+
+/* =========================================================
+   GIFT LIGHT
+========================================================= */
+
+.gift-light{
+  position:absolute;
+
+  width:20px;
+  height:20px;
+
+  border-radius:50%;
+
+  background:#fff;
+
+  box-shadow:
+    0 0 10px #fff,
+    0 0 30px #fff,
+    0 0 55px rgba(255,180,200,.8);
+
+  pointer-events:none;
+
+  animation:
+    lightBurst
+    .9s
+    ease-out
+    forwards;
+}
+
+@keyframes lightBurst{
+
+  0%{
+    opacity:1;
+    transform:scale(.2);
+  }
+
+  100%{
+    opacity:0;
+    transform:scale(8);
+  }
+
+}
+
+
+/* =========================================================
+   SPARKLES
+========================================================= */
+
+.sparkles{
+  position:absolute;
+
+  inset:0;
+
+  pointer-events:none;
+
+  z-index:2;
+}
+
+.sparkle{
+  position:absolute;
+
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  background:#fff;
+
+  box-shadow:
+    0 0 8px #fff,
+    0 0 18px rgba(255,160,185,.8);
+
+  animation:sparkleAnim 2.2s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1){
+  left:15%;
+  top:21%;
+  animation-delay:.2s;
+}
+
+.sparkle:nth-child(2){
+  left:50%;
+  top:19%;
+  animation-delay:1s;
+}
+
+.sparkle:nth-child(3){
+  right:15%;
+  top:23%;
+  animation-delay:.5s;
+}
+
+.sparkle:nth-child(4){
+  left:24%;
+  top:71%;
+  animation-delay:1.4s;
+}
+
+.sparkle:nth-child(5){
+  right:24%;
+  top:69%;
+  animation-delay:.8s;
+}
+
+.sparkle:nth-child(6){
+  left:50%;
+  top:84%;
+  animation-delay:1.7s;
+}
+
+@keyframes sparkleAnim{
+
+  0%,100%{
+    transform:scale(.2);
+    opacity:0;
+  }
+
+  50%{
+    transform:scale(1.5);
+    opacity:1;
+  }
+
+}
+
+
+/* =========================================================
+   HINT
+========================================================= */
+
+.gift-hint{
+  position:absolute;
+
+  bottom:4%;
+
+  width:100%;
+
+  text-align:center;
+
+  color:#8e5664;
+
+  font-size:15px;
+
+  z-index:10;
+
+  animation:hintPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes hintPulse{
+
+  0%,100%{
+    opacity:.5;
+  }
+
+  50%{
+    opacity:1;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL SCREEN
+========================================================= */
+
+@media(max-width:500px){
+
+  .gift{
+    width:115px;
+  }
+
+  .gift:nth-child(1),
+  .gift:nth-child(2){
+    top:30%;
+  }
+
+  .gift:nth-child(3),
+  .gift:nth-child(4){
+    top:54%;
+  }
+
+  .gift-title{
+    top:6%;
+  }
+
+  .gift-title-small{
+    font-size:22px;
+  }
+
+  .gift-title-main{
+    font-size:40px;
+  }
+
+  .gift-title-sub{
+    font-size:11px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SHORT SCREEN
+========================================================= */
+
+@media(max-height:650px){
+
+  .gift-title{
+    top:3%;
+  }
+
+  .gift{
+    width:100px;
+  }
+
+  .gift:nth-child(1),
+  .gift:nth-child(2){
+    top:27%;
+  }
+
+  .gift:nth-child(3),
+  .gift:nth-child(4){
+    top:51%;
+  }
+
+  .gift-hint{
+    bottom:2%;
+  }
+
+}
+
+</style>
 </head>
 
+
 <body>
-  <div class="container">
-    <div class="shell center">
 
-      <!-- เอฟเฟกต์ลอย -->
-      <div id="fxLayer" aria-hidden="true"></div>
 
-      <!-- TITLE -->
-      <h2 id="titleText">มีของขวัญมาส่งให้คนพิเศษ</h2>
+<!-- =====================================================
+     PAGE 1
+===================================================== -->
 
-      <!-- ✅ การ์ดขาวใบเดียว: รูป + เนื้อหา -->
-      <div class="white-card">
+<section
+  class="page active"
+  id="page1"
+  style="background-image:url(bg1.png)"
+>
 
-        <!-- รูป (gift.png -> flowers.png) -->
-        <div class="gift-stage" id="giftStage">
-          <img
-            class="gift-img"
-            id="giftImg"
-            src="assets/gift.png"
-            alt="gift"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
+  <img
+    src="letter1.png"
+    class="letter"
+    id="letter"
+  >
 
-        <!-- STEP 1 : Open gift (อยู่ในการ์ดเดียวกัน) -->
-        <div class="card-body" id="step1">
-          <p class="subtle">
-            ฮันแน่ ยิ้มก่อนเปิด<br />
-          </p>
-
-          <div style="margin-top:14px;">
-            <button class="btn" id="openGiftBtn">เปิดของขวัญ</button>
-          </div>
-        </div>
-
-        <!-- STEP 2 : Anniversary message (อยู่ในการ์ดเดียวกัน) -->
-        <div class="card-body" id="step2" style="display:none;">
-          <h2>Happy Anniversary </h2>
-
-          <p class="subtle">สุขสันต์วันครบรอบ</p>
-         
-          <div style="margin-top:16px;">
-            <a class="btn secondary" href="pass.html">ไปหน้าถัดไป</a>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
+  <div
+    class="text"
+    id="letterText"
+  >
+    แตะเพื่อเปิดจดหมาย
   </div>
-<!-- Floating Hearts Background -->
-<div class="bg-heart-layer">
+
+
+  <div
+    class="btn-row"
+    id="letterBtns"
+    style="display:none"
+  >
+
+    <button
+      class="btn btn-main"
+      onclick="openPopup()"
+    >
+      ดูข้อความ
+    </button>
+
+    <button
+      class="btn btn-next"
+      onclick="goPage(2)"
+    >
+      ถัดไป
+    </button>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     POPUP LETTER 4
+===================================================== -->
+
+<div
+  class="popup"
+  id="popup"
+  onclick="closePopup()"
+>
+
+  <img src="letter4.png">
 
 </div>
 
-  <!-- JS -->
-  <script src="js/anniversary.js"></script>
+
+
+<!-- =====================================================
+     PAGE 2
+===================================================== -->
+
+<section
+  class="page"
+  id="page2"
+  style="background-image:url(bg2.png)"
+>
+
+  <div id="scratchWrap">
+
+    <img
+      src="pic1.png"
+      id="scratchImg"
+    >
+
+    <canvas
+      id="scratchCanvas"
+    ></canvas>
+
+  </div>
+
+
+  <button
+    class="btn btn-next"
+    id="nextScratch"
+    onclick="goPage(3)"
+  >
+    ถัดไป
+  </button>
+
+</section>
+
+
+
+<!-- =====================================================
+     SNOW
+===================================================== -->
+
+<div id="snowLayer"></div>
+
+
+
+<!-- =====================================================
+     PAGE 3
+===================================================== -->
+
+<section
+  class="page"
+  id="page3"
+  style="background-image:url(bg3.png)"
+>
+
+
+  <!-- TITLE -->
+
+  <div class="gift-title">
+
+    <span class="gift-title-small">
+      amas
+    </span>
+
+    <span class="gift-title-main">
+      Wishlist
+    </span>
+
+    <span class="gift-title-sub">
+      เลือกของขวัญ 1 กล่อง
+    </span>
+
+  </div>
+
+
+
+  <!-- SPARKLES -->
+
+  <div class="sparkles">
+
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+  </div>
+
+
+
+  <!-- GIFTS -->
+
+  <div class="gift-game">
+
+    <div class="gift-ribbon"></div>
+
+
+    <!-- กล่อง 1 -->
+
+    <div
+      class="gift"
+      data-gift="1"
+      onclick="chooseGift(this)"
+    >
+
+      <img
+        src="gitf.png"
+        alt="Gift 1"
+      >
+
+    </div>
+
+
+    <!-- กล่อง 2 -->
+
+    <div
+      class="gift"
+      data-gift="2"
+      onclick="chooseGift(this)"
+    >
+
+      <img
+        src="gitf.png"
+        alt="Gift 2"
+      >
+
+    </div>
+
+
+    <!-- กล่อง 3 -->
+
+    <div
+      class="gift"
+      data-gift="3"
+      onclick="chooseGift(this)"
+    >
+
+      <img
+        src="gitf.png"
+        alt="Gift 3"
+      >
+
+    </div>
+
+
+    <!-- กล่อง 4 -->
+
+    <div
+      class="gift"
+      data-gift="4"
+      onclick="chooseGift(this)"
+    >
+
+      <img
+        src="gitf.png"
+        alt="Gift 4"
+      >
+
+    </div>
+
+  </div>
+
+
+
+  <div class="gift-hint">
+    แตะกล่องของขวัญที่อยากได้ 🎁
+  </div>
+
+</section>
+
+
+
+<script>
+
+/* =========================================================
+   PAGE 1
+========================================================= */
+
+const letter =
+  document.getElementById("letter");
+
+const letterText =
+  document.getElementById("letterText");
+
+const letterBtns =
+  document.getElementById("letterBtns");
+
+let letterStep = 0;
+
+
+letter.onclick = () => {
+
+  /*
+    ครั้งแรก
+    letter1 → letter2
+  */
+
+  if(letterStep === 0){
+
+    letterStep = 1;
+
+    letter.src = "letter2.png";
+
+    letterText.textContent =
+      "กำลังเปิดจดหมาย...";
+
+
+    /*
+      ไม่เร็วเกินไป
+      ไม่ช้าเกินไป
+    */
+
+    setTimeout(() => {
+
+      letter.src = "letter3.png";
+
+      letterText.textContent =
+        "แตะเพื่ออ่านจดหมาย";
+
+      /*
+        สำคัญ:
+        letter3 ยังสามารถกดได้
+      */
+
+      letter.onclick = () => {
+
+        openPopup();
+
+      };
+
+      /*
+        แสดงปุ่ม
+      */
+
+      letterBtns.style.display =
+        "flex";
+
+    },700);
+
+  }
+
+};
+
+
+
+/* =========================================================
+   POPUP
+========================================================= */
+
+function openPopup(){
+
+  document
+    .getElementById("popup")
+    .style.display = "flex";
+
+}
+
+
+function closePopup(){
+
+  document
+    .getElementById("popup")
+    .style.display = "none";
+
+}
+
+
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+function goPage(n){
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page => {
+
+      page.classList.remove("active");
+
+    });
+
+
+  document
+    .getElementById("page" + n)
+    .classList.add("active");
+
+
+  if(n === 2){
+
+    /*
+      รอให้ Page 2 แสดงก่อน
+      แล้วค่อยสร้าง Canvas
+    */
+
+    setTimeout(() => {
+
+      initScratch();
+
+    },50);
+
+  }
+
+}
+
+
+
+/* =========================================================
+   SCRATCH
+========================================================= */
+
+let scratchInitialized = false;
+
+
+function initScratch(){
+
+  const wrap =
+    document.getElementById("scratchWrap");
+
+  const img =
+    document.getElementById("scratchImg");
+
+  const canvas =
+    document.getElementById("scratchCanvas");
+
+  const ctx =
+    canvas.getContext("2d");
+
+
+  /*
+    ป้องกัน init ซ้ำ
+  */
+
+  if(scratchInitialized){
+
+    wrap.style.visibility =
+      "visible";
+
+    return;
+
+  }
+
+
+  scratchInitialized = true;
+
+
+  /*
+    ขนาด Canvas ตามรูปจริง
+  */
+
+  canvas.width =
+    img.clientWidth;
+
+  canvas.height =
+    img.clientHeight;
+
+
+  /*
+    ==============================================
+    สร้างแผ่นน้ำแข็งคริสต์มาส
+    ==============================================
+  */
+
+
+  /*
+    สีพื้นน้ำแข็ง
+  */
+
+  const frost =
+    ctx.createLinearGradient(
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+  frost.addColorStop(
+    0,
+    "#ffffff"
+  );
+
+  frost.addColorStop(
+    .45,
+    "#f8fbff"
+  );
+
+  frost.addColorStop(
+    1,
+    "#e9f3f8"
+  );
+
+
+  ctx.globalCompositeOperation =
+    "source-over";
+
+
+  ctx.fillStyle =
+    frost;
+
+  ctx.fillRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+
+  /*
+    ใส่ลายเกล็ดน้ำแข็ง
+  */
+
+  const snowflakes = 70;
+
+
+  for(let i=0;i<snowflakes;i++){
+
+    const x =
+      Math.random() * canvas.width;
+
+    const y =
+      Math.random() * canvas.height;
+
+    const r =
+      2 + Math.random() * 5;
+
+
+    ctx.beginPath();
+
+    ctx.arc(
+      x,
+      y,
+      r,
+      0,
+      Math.PI * 2
+    );
+
+
+    ctx.fillStyle =
+      "rgba(180,205,220,.25)";
+
+    ctx.fill();
+
+  }
+
+
+  /*
+    เส้นประกายบาง ๆ
+  */
+
+  for(let i=0;i<20;i++){
+
+    const x =
+      Math.random() * canvas.width;
+
+    const y =
+      Math.random() * canvas.height;
+
+    const size =
+      5 + Math.random() * 8;
+
+
+    ctx.strokeStyle =
+      "rgba(150,190,210,.25)";
+
+    ctx.lineWidth = 1;
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      x-size,
+      y
+    );
+
+    ctx.lineTo(
+      x+size,
+      y
+    );
+
+    ctx.moveTo(
+      x,
+      y-size
+    );
+
+    ctx.lineTo(
+      x,
+      y+size
+    );
+
+    ctx.stroke();
+
+  }
+
+
+  /*
+    ==============================================
+    เริ่มระบบขูด
+    ==============================================
+  */
+
+  ctx.globalCompositeOperation =
+    "destination-out";
+
+
+  let drawing = false;
+
+  let strokes = 0;
+
+  let finished = false;
+
+
+  function scratch(x,y){
+
+    if(finished) return;
+
+
+    ctx.beginPath();
+
+    ctx.arc(
+      x,
+      y,
+      34,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+
+    strokes++;
+
+
+    /*
+      ตรวจทุก ๆ 12 ครั้ง
+    */
+
+    if(strokes % 12 === 0){
+
+      checkScratchProgress();
+
+    }
+
+  }
+
+
+  function checkScratchProgress(){
+
+    if(finished) return;
+
+
+    /*
+      ตรวจพื้นที่โปร่งใส
+    */
+
+    const data =
+      ctx.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      ).data;
+
+
+    let transparent = 0;
+
+    /*
+      ตรวจทีละ 4 pixel
+      เพื่อไม่ให้เครื่องหนักเกินไป
+    */
+
+    for(
+      let i=3;
+      i<data.length;
+      i+=16
+    ){
+
+      if(data[i] < 40){
+
+        transparent++;
+
+      }
+
+    }
+
+
+    const total =
+      Math.floor(data.length / 16);
+
+
+    const percent =
+      transparent / total;
+
+
+    /*
+      ขูดประมาณ 72% ถือว่าสำเร็จ
+    */
+
+    if(percent >= .72){
+
+      finishScratch();
+
+    }
+
+  }
+
+
+  /*
+    ==============================================
+    จบการขูด
+    ==============================================
+  */
+
+  function finishScratch(){
+
+    if(finished) return;
+
+
+    finished = true;
+
+
+    /*
+      ลบ Canvas ออกทั้งหมด
+      เพื่อให้รูปชัดเต็ม
+    */
+
+    ctx.clearRect(
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+
+    wrap.classList.add("finished");
+
+
+    /*
+      แสดง Scratch
+    */
+
+    wrap.style.visibility =
+      "visible";
+
+
+    /*
+      แสดงปุ่ม
+    */
+
+    document
+      .getElementById("nextScratch")
+      .style.display = "block";
+
+
+    /*
+      หิมะตกเล็กน้อย
+    */
+
+    createSnow(22);
+
+  }
+
+
+  /*
+    Pointer
+  */
+
+  canvas.onpointerdown =
+    e => {
+
+      drawing = true;
+
+      canvas.setPointerCapture(
+        e.pointerId
+      );
+
+      const rect =
+        canvas.getBoundingClientRect();
+
+
+      scratch(
+        e.clientX - rect.left,
+        e.clientY - rect.top
+      );
+
+    };
+
+
+  canvas.onpointermove =
+    e => {
+
+      if(!drawing) return;
+
+
+      const rect =
+        canvas.getBoundingClientRect();
+
+
+      scratch(
+        e.clientX - rect.left,
+        e.clientY - rect.top
+      );
+
+    };
+
+
+  canvas.onpointerup =
+    e => {
+
+      drawing = false;
+
+      try{
+
+        canvas.releasePointerCapture(
+          e.pointerId
+        );
+
+      }catch(err){}
+
+    };
+
+
+  canvas.onpointercancel =
+    () => {
+
+      drawing = false;
+
+    };
+
+
+  /*
+    ทุกอย่างพร้อมแล้ว
+    ค่อยให้เห็น
+  */
+
+  requestAnimationFrame(() => {
+
+    wrap.style.visibility =
+      "visible";
+
+  });
+
+}
+
+
+
+/* =========================================================
+   SNOW
+========================================================= */
+
+function createSnow(amount){
+
+  const layer =
+    document.getElementById("snowLayer");
+
+
+  layer.style.display =
+    "block";
+
+
+  /*
+    สร้างหิมะ
+  */
+
+  for(let i=0;i<amount;i++){
+
+    const snow =
+      document.createElement("div");
+
+
+    snow.className =
+      "snow";
+
+
+    snow.textContent =
+      Math.random() > .5
+      ? "❄"
+      : "•";
+
+
+    snow.style.left =
+      Math.random() * 100 + "%";
+
+
+    snow.style.fontSize =
+      (7 + Math.random() * 9) + "px";
+
+
+    snow.style.animationDuration =
+      (4 + Math.random() * 4) + "s";
+
+
+    snow.style.animationDelay =
+      Math.random() * 2 + "s";
+
+
+    snow.style.setProperty(
+      "--drift",
+      (-40 + Math.random()*80) + "px"
+    );
+
+
+    layer.appendChild(snow);
+
+
+    setTimeout(() => {
+
+      snow.remove();
+
+    },8000);
+
+  }
+
+
+  /*
+    หลังจากนั้นปิด Layer
+  */
+
+  setTimeout(() => {
+
+    layer.style.display =
+      "none";
+
+  },8500);
+
+}
+
+
+
+/* =========================================================
+   GIFT GAME
+========================================================= */
+
+let selectedGift =
+  false;
+
+
+function chooseGift(gift){
+
+  /*
+    เลือกได้แค่ครั้งเดียว
+  */
+
+  if(selectedGift) return;
+
+
+  selectedGift = true;
+
+
+  const number =
+    gift.dataset.gift;
+
+
+  /*
+    หา img ของกล่องที่เลือก
+  */
+
+  const image =
+    gift.querySelector("img");
+
+
+  /*
+    ======================================================
+    สำคัญ
+    กล่องแต่ละตำแหน่งเปลี่ยนเป็นของรางวัลของตัวเอง
+    ======================================================
+  */
+
+  const rewardFile =
+    "gitf0" + number + ".png";
+
+
+  /*
+    ให้กล่องเด้ง
+  */
+
+  gift.classList.add("selected");
+
+
+  /*
+    กล่องอื่นจางลง
+  */
+
+  document
+    .querySelectorAll(".gift")
+    .forEach(other => {
+
+      if(other !== gift){
+
+        other.style.opacity =
+          ".25";
+
+        other.style.transform =
+          "scale(.85)";
+
+      }
+
+    });
+
+
+  /*
+    สร้างแสงตรงกล่อง
+  */
+
+  createGiftLight(gift);
+
+
+  /*
+    รอ Animation แล้วเปลี่ยนรูป
+  */
+
+  setTimeout(() => {
+
+    image.style.opacity = "0";
+
+
+    setTimeout(() => {
+
+      image.src =
+        rewardFile;
+
+
+      image.onload = () => {
+
+        image.style.opacity =
+          "1";
+
+      };
+
+
+    },150);
+
+
+  },450);
+
+
+  /*
+    หิมะเล็กน้อย
+  */
+
+  setTimeout(() => {
+
+    createSnow(28);
+
+  },400);
+
+}
+
+
+
+/* =========================================================
+   GIFT LIGHT
+========================================================= */
+
+function createGiftLight(gift){
+
+  const rect =
+    gift.getBoundingClientRect();
+
+
+  const light =
+    document.createElement("div");
+
+
+  light.className =
+    "gift-light";
+
+
+  light.style.left =
+    (
+      rect.left +
+      rect.width/2 -
+      10
+    ) + "px";
+
+
+  light.style.top =
+    (
+      rect.top +
+      rect.height/2 -
+      10
+    ) + "px";
+
+
+  document.body.appendChild(light);
+
+
+  setTimeout(() => {
+
+    light.remove();
+
+  },1000);
+
+}
+
+
+
+/* =========================================================
+   PRELOAD
+========================================================= */
+
+const preload = [
+
+  "letter1.png",
+  "letter2.png",
+  "letter3.png",
+  "letter4.png",
+
+  "pic1.png",
+
+  "gitf.png",
+  "gitf01.png",
+  "gitf02.png",
+  "gitf03.png",
+  "gitf04.png"
+
+];
+
+
+preload.forEach(src => {
+
+  const img =
+    new Image();
+
+  img.src = src;
+
+});
+
+</script>
+
 </body>
 </html>
