@@ -1,0 +1,33 @@
+/* พื้นฐาน ใช้ทุกหน้า */
+:root{--p:#f06292;--ink:#4a2338;--n:#1c1029}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Mali,sans-serif;color:var(--ink);background:var(--n);overflow:hidden}
+.s{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.s.on{display:flex}
+.pink{background:linear-gradient(135deg,#fbd3e4,#fde2ee 45%,#fde9d4)}
+.dark{background:radial-gradient(circle at 50% 40%,#3a1f4d,var(--n) 70%);color:#f7e9ff}
+.black{background:#000}
+.card{position:relative;z-index:2;background:#fffafc;border-radius:22px;padding:24px;width:min(400px,100%);box-shadow:0 10px 40px #e0779a33}
+.tag{display:inline-block;background:var(--p);color:#fff;font-size:12px;padding:3px 12px;border-radius:20px}
+h2{font-size:18px;margin:10px 0 14px;line-height:1.5}
+.sm{font-size:13px;opacity:.75;line-height:1.8}
+.msg{font-size:20px;line-height:1.9;white-space:pre-line;min-height:3.8em;margin-top:20px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:30px;padding:11px 26px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px;box-shadow:0 6px 18px #f0629255}
+.btn:disabled{opacity:.5}
+.hide{visibility:hidden}
+button:focus-visible{outline:3px solid #7c4dff;outline-offset:2px}
+.big{width:150px;filter:drop-shadow(0 0 30px #ff7fb066);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* หน้าคนลอยๆ พื้นหลัง */
+.float{position:fixed;inset:0;pointer-events:none;z-index:1}
+.float .face{position:absolute;opacity:.55;animation:fl 9s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-22px) rotate(6deg)}}
+/* หัวใจลอยขึ้นจากล่างขึ้นบนวนไปเรื่อยๆ */
+.float .heart{position:absolute;bottom:-30px;opacity:.7;animation:heartUp linear infinite}
+@keyframes heartUp{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+/* ปุ่มเพลง */
+#mu{position:fixed;top:12px;right:14px;z-index:9;background:#fff6;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.confetti{position:fixed;z-index:20;top:-20px;font-size:20px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+

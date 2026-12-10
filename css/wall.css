@@ -1,0 +1,7 @@
+/* ระบายจอ + กำแพงโพลารอยด์ */
+#wall{background:#2a2233;overflow:hidden}
+.pol{position:absolute;background:#fff;padding:8px 8px 30px;width:min(230px,34vw);box-shadow:0 8px 24px #0007}
+.pol img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+#scr{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:3}
+.sbar{position:absolute;top:14px;left:20px;right:20px;height:5px;background:#333;z-index:4;border-radius:9px}
+.sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#f9c84a);border-radius:9px}

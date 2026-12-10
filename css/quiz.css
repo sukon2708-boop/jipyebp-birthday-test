@@ -1,0 +1,20 @@
+/* หน้าแรก ควิซ ผลคะแนน โบนัส */
+.top{width:70px;margin:-60px auto 4px;display:block}
+.cur{font-family:Charm,serif;font-size:30px;color:#e2608c}
+.bar{height:6px;background:#fce4ec;border-radius:9px;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:var(--p);border-radius:9px;transition:.4s}
+.qimg{width:70%;border-radius:12px;border:4px solid #fff;box-shadow:0 4px 14px #0002;margin:10px auto 2px;display:none}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #f8d7e3;border-radius:14px;padding:11px 14px;margin:7px 0;font:inherit;color:inherit;cursor:pointer}
+.opt b{width:24px;height:24px;flex:none;border-radius:50%;background:#fde3ec;color:var(--p);display:grid;place-items:center;font-size:12px}
+.ok{background:#e6f8ec!important;border-color:#6cc58a!important}
+.no{background:#fdecec;border-color:#ef8a8a}
+.gh{background:#fff;color:var(--p);border:1.5px solid #f8d7e3;display:block;width:100%;box-shadow:none;margin-top:8px}
+.gold{background:linear-gradient(#f9c84a,#e9a825)}
+.trophy{width:56px;display:none;margin:0 auto}
+.ring{width:120px;height:120px;border-radius:50%;margin:8px auto;display:grid;place-items:center}
+.ring span{background:#fffafc;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--p)}
+.ring small{font-size:14px}
+.duo{display:flex;gap:12px;align-items:center}
+.duo .opt{flex-direction:column;justify-content:center;text-align:center;padding:16px;min-height:64px}
+.duo .pk{background:var(--p);color:#fff;border-color:var(--p)}
+.av{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #fde3ec}

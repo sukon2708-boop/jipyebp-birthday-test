@@ -1,0 +1,10 @@
+/* คำถาม A/B ลูกแก้ว หีบ */
+.suit{width:46px}
+.emo{font-size:26px;margin:-6px 0 10px}
+.orbtag{position:absolute;top:20%;left:20%}
+.orbimg{width:120px;animation:spin 6s linear infinite reverse}
+.rays{position:absolute;width:560px;height:560px;border-radius:50%;background:repeating-conic-gradient(#ffd77a22 0 3deg,transparent 3deg 22deg);animation:spin 18s linear infinite;mask:radial-gradient(#000,transparent 70%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.chestimg{position:relative;cursor:pointer;animation:none;margin-bottom:20px}
+.shake{animation:sh .15s}
+@keyframes sh{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
