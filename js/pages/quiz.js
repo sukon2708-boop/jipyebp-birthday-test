@@ -2,7 +2,7 @@
 const N = () => C.quiz.length;
 
 Pages.intro = () => {
-  $("introTxt").innerHTML = `แต่ก่อนจะได้... ขอทดสอบความจำของบี๋นิดนึงก่อนนะ 😉<br>
+  $("introTxt").innerHTML = `แต่ก่อนจะได้... ขอทดสอบความจำของบี๋นิดนึงก่อนนะ <br>
     ${N()} ข้อ จากเรื่องราวของเราในปีนี้<br>
     <b>ต้องได้เต็ม ${N()} เท่านั้นนะ</b> ถึงจะได้ของขวัญ`;
 };
@@ -41,9 +41,9 @@ function ring(s) {
 function perfect() {
   ring(N());
   $("tro").style.display = "block";
-  $("rt").textContent = "สุดยอดดด! จำได้หมดเลย 😆";
+  $("rt").textContent = "สุดยอดดด! จำได้หมดเลย ";
   $("rb").innerHTML = `<p class="sm">จำได้ขนาดนี้ ไปรับของรางวัลกันเลย</p>
-    <button class="btn gold" id="toGift">รับของขวัญ 🎁</button>`;
+    <button class="btn gold" id="toGift">รับของขวัญ </button>`;
   $("toGift").onclick = () => go("gift");
   confetti();
 }
@@ -52,10 +52,10 @@ Pages.result = () => {
   if (S.score >= N()) return perfect();
   ring(S.score);
   $("tro").style.display = "none";
-  $("rt").textContent = "อ้าว... ยังไม่เต็มนี่นา 😏";
-  $("rb").innerHTML = `<p class="sm">กติกาบอกว่าต้องเต็ม ${N()} นะ... แต่ถ้าใจดี มีตัวช่วยให้ 😉</p>
-    <button class="btn gh" id="retry">ลองใหม่อีกรอบ 😤</button>
-    <button class="btn gh" id="help">ไม่อยากทำใหม่แล้ว ขอให้ตัวช่วยหน่อย 😅</button>`;
+  $("rt").textContent = "อ้าว... ยังไม่เต็มนี่นา ";
+  $("rb").innerHTML = `<p class="sm">กติกาบอกว่าต้องเต็ม ${N()} นะ... แต่ถ้าใจดี มีตัวช่วยให้ </p>
+    <button class="btn gh" id="retry">ลองใหม่อีกรอบ </button>
+    <button class="btn gh" id="help">ไม่อยากทำใหม่แล้ว ขอให้ตัวช่วยหน่อย </button>`;
   $("retry").onclick = () => { S.qi = 0; S.score = 0; go("quiz"); };
   $("help").onclick = () => go("bonus");
 };

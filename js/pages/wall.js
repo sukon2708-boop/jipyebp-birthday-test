@@ -21,7 +21,7 @@ Pages.wall = () => {
   x.globalCompositeOperation = "source-over";
   x.fillStyle = "#000"; x.fillRect(0, 0, cv.width, cv.height);
   x.fillStyle = "#f7e9ff"; x.font = "20px Mali"; x.textAlign = "center";
-  x.fillText("👆 เอานิ้วระบายที่หน้าจอ", cv.width / 2, cv.height / 2 - 14);
+  x.fillText(" เอานิ้วระบายที่หน้าจอ", cv.width / 2, cv.height / 2 - 14);
   x.fillText("แล้วดูว่าข้างใต้คืออะไร", cv.width / 2, cv.height / 2 + 18);
   x.globalCompositeOperation = "destination-out";
 

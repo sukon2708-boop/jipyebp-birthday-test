@@ -21,7 +21,7 @@ Pages.tot = () => {
 Pages.orb = async () => {
   await type($("om"), `กำลังรวบรวมคำตอบของ${C.her}...`);
   await wait(1500);
-  await type($("om"), "กำลังเสกของขวัญ ✨");
+  await type($("om"), "กำลังเสกของขวัญ ");
   await wait(1200);
   go("chest");
 };
