@@ -3,23 +3,1795 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta
+<meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+>
 
-  <title>Memory Book</title>
+<title>Christmas</title>
 
-  <link
+
+<!-- =====================================================
+     FONT : NOTO SANS THAI
+===================================================== -->
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
-    href="css/style.css"
-  >
+>
 
-  <script
-    src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"
-  ></script>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+
+    margin:0;
+    padding:0;
+
+    box-sizing:border-box;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+}
+
+
+/* =====================================================
+   HTML / BODY
+===================================================== */
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    margin:0;
+
+    overflow:hidden;
+
+}
+
+
+body{
+
+    font-family:
+        "Noto Sans Thai",
+        sans-serif;
+
+    background:
+        url("bg.png")
+        center center /
+        cover
+        no-repeat
+        fixed;
+
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.container{
+
+    position:relative;
+
+    width:100vw;
+    height:100svh;
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+/* =====================================================
+   SCENE
+===================================================== */
+
+.scene{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    opacity:1;
+
+    visibility:visible;
+
+    transition:
+        opacity .65s ease,
+        visibility .65s ease;
+
+}
+
+
+.scene.hidden{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+}
+
+
+/* =====================================================
+   BACKGROUND SNOW
+===================================================== */
+
+.background-snow{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100vw;
+    height:100svh;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:5;
+
+}
+
+
+/* =====================================================
+   BACKGROUND SNOW PARTICLE
+===================================================== */
+
+.bg-snow{
+
+    position:absolute;
+
+    top:-25px;
+
+    border-radius:50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .92
+        );
+
+    box-shadow:
+        0 0 5px
+        rgba(
+            255,
+            255,
+            255,
+            .75
+        );
+
+    animation:
+        backgroundSnowFall
+        linear
+        infinite;
+
+}
+
+
+@keyframes backgroundSnowFall{
+
+    0%{
+
+        transform:
+            translate3d(
+                0,
+                -30px,
+                0
+            )
+            rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:.95;
+
+    }
+
+    50%{
+
+        transform:
+            translate3d(
+                var(--bg-drift),
+                50vh,
+                0
+            )
+            rotate(180deg);
+
+    }
+
+    100%{
+
+        transform:
+            translate3d(
+                var(--bg-drift-2),
+                110vh,
+                0
+            )
+            rotate(360deg);
+
+        opacity:.1;
+
+    }
+
+}
+
+
+/* =====================================================
+   SCENE 1 : SANTA
+===================================================== */
+
+#santaScene{
+
+    justify-content:
+        center;
+
+    padding:
+        24px 18px 30px;
+
+    z-index:20;
+
+}
+
+
+/* =====================================================
+   SANTA WRAPPER
+===================================================== */
+
+.santa-wrap{
+
+    position:relative;
+
+    width:
+        min(
+            92vw,
+            520px
+        );
+
+    height:
+        min(
+            58vh,
+            520px
+        );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+/* =====================================================
+   SANTA GLOW
+===================================================== */
+
+.santa-glow{
+
+    position:absolute;
+
+    width:78%;
+
+    aspect-ratio:1 / 1;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(
+                255,
+                255,
+                255,
+                .78
+            ) 0%,
+            rgba(
+                255,
+                255,
+                255,
+                .3
+            ) 42%,
+            transparent 72%
+        );
+
+    filter:
+        blur(15px);
+
+    animation:
+        glowPulse
+        3s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes glowPulse{
+
+    0%,
+    100%{
+
+        transform:
+            scale(.9);
+
+        opacity:.5;
+
+    }
+
+    50%{
+
+        transform:
+            scale(1.08);
+
+        opacity:.95;
+
+    }
+
+}
+
+
+/* =====================================================
+   SANTA
+===================================================== */
+
+.santa{
+
+    position:relative;
+
+    z-index:3;
+
+    width:
+        min(
+            88vw,
+            470px
+        );
+
+    max-height:
+        57vh;
+
+    object-fit:contain;
+
+    filter:
+        drop-shadow(
+            0 20px 25px
+            rgba(
+                0,
+                0,
+                0,
+                .2
+            )
+        )
+        drop-shadow(
+            0 0 20px
+            rgba(
+                255,
+                255,
+                255,
+                .35
+            )
+        );
+
+    animation:
+        santaFloat
+        3.5s
+        ease-in-out
+        infinite;
+
+    transform-origin:
+        center bottom;
+
+}
+
+
+@keyframes santaFloat{
+
+    0%{
+
+        transform:
+            translateY(0)
+            rotate(-1deg)
+            scale(1);
+
+    }
+
+    25%{
+
+        transform:
+            translateY(-8px)
+            rotate(1deg)
+            scale(1.01);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-16px)
+            rotate(-1deg)
+            scale(1.025);
+
+    }
+
+    75%{
+
+        transform:
+            translateY(-8px)
+            rotate(1deg)
+            scale(1.01);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0)
+            rotate(-1deg)
+            scale(1);
+
+    }
+
+}
+
+
+/* =====================================================
+   SANTA SPARKLES
+===================================================== */
+
+.santa-sparkle{
+
+    position:absolute;
+
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 8px #fff,
+        0 0 18px #fff;
+
+    z-index:5;
+
+    animation:
+        sparkleFloat
+        2.5s
+        ease-in-out
+        infinite;
+
+}
+
+
+.santa-sparkle::before,
+.santa-sparkle::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    background:#fff;
+
+}
+
+
+.santa-sparkle::before{
+
+    width:3px;
+    height:28px;
+
+}
+
+
+.santa-sparkle::after{
+
+    width:28px;
+    height:3px;
+
+}
+
+
+.santa-sparkle:nth-child(1){
+
+    left:8%;
+    top:22%;
+
+}
+
+
+.santa-sparkle:nth-child(2){
+
+    right:7%;
+    top:16%;
+
+    animation-delay:
+        .7s;
+
+}
+
+
+.santa-sparkle:nth-child(3){
+
+    left:15%;
+    bottom:17%;
+
+    animation-delay:
+        1.2s;
+
+}
+
+
+.santa-sparkle:nth-child(4){
+
+    right:14%;
+    bottom:21%;
+
+    animation-delay:
+        1.6s;
+
+}
+
+
+@keyframes sparkleFloat{
+
+    0%,
+    100%{
+
+        opacity:.2;
+
+        transform:
+            scale(.45);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:
+            scale(1)
+            rotate(45deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   SANTA TITLE
+===================================================== */
+
+.santa-title{
+
+    margin-top:
+        4px;
+
+    color:#fff;
+
+    font-size:
+        clamp(
+            21px,
+            5.5vw,
+            34px
+        );
+
+    font-weight:700;
+
+    line-height:1.5;
+
+    text-shadow:
+        0 3px 10px
+        rgba(
+            0,
+            0,
+            0,
+            .4
+        );
+
+    z-index:10;
+
+}
+
+
+/* =====================================================
+   IMAGE BUTTON
+===================================================== */
+
+.image-button{
+
+    display:block;
+
+    width:
+        clamp(
+            105px,
+            27vw,
+            145px
+        );
+
+    height:auto;
+
+    margin-top:
+        22px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:
+        transform .2s ease,
+        filter .2s ease;
+
+}
+
+
+.image-button:hover{
+
+    transform:
+        translateY(-3px)
+        scale(1.04);
+
+    filter:
+        drop-shadow(
+            0 8px 12px
+            rgba(
+                0,
+                0,
+                0,
+                .2
+            )
+        );
+
+}
+
+
+.image-button:active{
+
+    transform:
+        scale(.93);
+
+}
+
+
+/* =====================================================
+   SCENE 2 : GLOBE
+===================================================== */
+
+#globeScene{
+
+    justify-content:
+        center;
+
+    padding:
+        15px;
+
+    z-index:20;
+
+}
+
+
+/* =====================================================
+   GLOBE AREA
+===================================================== */
+
+.globe-area{
+
+    position:relative;
+
+    width:
+        min(
+            92vw,
+            470px
+        );
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+/* =====================================================
+   SNOW GLOBE
+===================================================== */
+
+.snow-globe{
+
+    position:relative;
+
+    width:
+        min(
+            88vw,
+            450px
+        );
+
+    aspect-ratio:
+        1 / 1;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    animation:
+        globeFloat
+        4s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes globeFloat{
+
+    0%,
+    100%{
+
+        transform:
+            translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-7px);
+
+    }
+
+}
+
+
+/* =====================================================
+   SNOWMAN IMAGE
+   ใช้ snowman.png รูปเดียว
+===================================================== */
+
+.snowman{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    z-index:2;
+
+    pointer-events:none;
+
+    filter:
+        drop-shadow(
+            0 16px 22px
+            rgba(
+                0,
+                0,
+                0,
+                .16
+            )
+        );
+
+}
+
+
+/* =====================================================
+   INNER SNOW
+===================================================== */
+
+.snow-layer{
+
+    position:absolute;
+
+    left:16%;
+
+    top:10%;
+
+    width:68%;
+
+    height:68%;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    z-index:5;
+
+    pointer-events:none;
+
+}
+
+
+/* =====================================================
+   INNER SNOW PARTICLE
+===================================================== */
+
+.inner-snow{
+
+    position:absolute;
+
+    top:-15px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 4px
+        rgba(
+            255,
+            255,
+            255,
+            .95
+        ),
+        0 0 8px
+        rgba(
+            255,
+            255,
+            255,
+            .55
+        );
+
+    animation:
+        innerSnowFall
+        linear
+        forwards;
+
+}
+
+
+@keyframes innerSnowFall{
+
+    0%{
+
+        transform:
+            translate3d(
+                0,
+                -20px,
+                0
+            );
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:
+            translate3d(
+                var(--snow-drift),
+                50%,
+                0
+            );
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+            translate3d(
+                var(--snow-drift-2),
+                115%,
+                0
+            );
+
+        opacity:.15;
+
+    }
+
+}
+
+
+/* =====================================================
+   GLOBE MESSAGE
+===================================================== */
+
+.globe-message{
+
+    margin-top:
+        22px;
+
+    color:#fff;
+
+    font-size:
+        clamp(
+            16px,
+            4.5vw,
+            20px
+        );
+
+    font-weight:700;
+
+    line-height:1.5;
+
+    text-shadow:
+        0 3px 10px
+        rgba(
+            0,
+            0,
+            0,
+            .45
+        );
+
+    transition:
+        opacity .5s ease;
+
+}
+
+
+/* =====================================================
+   DARK OVERLAY
+   แสดงเฉพาะตอน Merry Christmas
+===================================================== */
+
+.christmas-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100vw;
+    height:100svh;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            .36
+        );
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+    z-index:50;
+
+    transition:
+        opacity .7s ease,
+        visibility .7s ease;
+
+}
+
+
+.christmas-overlay.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+/* =====================================================
+   MERRY CHRISTMAS
+===================================================== */
+
+.happy{
+
+    position:fixed;
+
+    left:50%;
+
+    top:
+        7%;
+
+    transform:
+        translateX(-50%)
+        scale(.8);
+
+    width:
+        min(
+            82vw,
+            470px
+        );
+
+    opacity:0;
+
+    z-index:80;
+
+    pointer-events:none;
+
+    transition:
+        opacity .8s ease,
+        transform .8s
+        cubic-bezier(
+            .2,
+            .8,
+            .2,
+            1
+        );
+
+}
+
+
+.happy.show{
+
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        scale(1);
+
+}
+
+
+.happy img{
+
+    display:block;
+
+    width:100%;
+    height:auto;
+
+    filter:
+        drop-shadow(
+            0 10px 18px
+            rgba(
+                0,
+                0,
+                0,
+                .5
+            )
+        );
+
+}
+
+
+/* =====================================================
+   FIREWORKS
+===================================================== */
+
+.fireworks-layer{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100vw;
+    height:100svh;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:70;
+
+}
+
+
+/* =====================================================
+   FIREWORK CORE
+===================================================== */
+
+.firework{
+
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+}
+
+
+/* =====================================================
+   FIREWORK PARTICLE
+===================================================== */
+
+.firework-particle{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 5px currentColor,
+        0 0 12px currentColor,
+        0 0 20px currentColor;
+
+    animation:
+        fireworkExplode
+        1.5s
+        cubic-bezier(
+            .1,
+            .65,
+            .15,
+            1
+        )
+        forwards;
+
+}
+
+
+@keyframes fireworkExplode{
+
+    0%{
+
+        transform:
+            translate(
+                0,
+                0
+            )
+            scale(1.5);
+
+        opacity:1;
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    65%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            scale(.05);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =====================================================
+   FIREWORK TRAIL
+===================================================== */
+
+.firework-trail{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 8px #fff;
+
+    animation:
+        trailFade
+        1.2s
+        ease-out
+        forwards;
+
+}
+
+
+@keyframes trailFade{
+
+    0%{
+
+        opacity:1;
+
+        transform:
+            scale(1);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            scale(.1);
+
+    }
+
+}
+
+
+/* =====================================================
+   FINAL MESSAGE
+===================================================== */
+
+.final-message{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:
+        15%;
+
+    transform:
+        translateX(-50%)
+        translateY(10px);
+
+    width:
+        calc(
+            100% - 40px
+        );
+
+    max-width:
+        500px;
+
+    color:#fff;
+
+    font-size:
+        clamp(
+            16px,
+            4.5vw,
+            21px
+        );
+
+    font-weight:700;
+
+    line-height:1.6;
+
+    text-shadow:
+        0 3px 12px
+        rgba(
+            0,
+            0,
+            0,
+            .65
+        );
+
+    opacity:0;
+
+    z-index:85;
+
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+
+}
+
+
+.final-message.show{
+
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+}
+
+
+/* =====================================================
+   FINAL BUTTON
+===================================================== */
+
+#cardButton{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:
+        7%;
+
+    transform:
+        translateX(-50%);
+
+    margin:0;
+
+    z-index:90;
+
+}
+
+
+#cardButton:hover{
+
+    transform:
+        translateX(-50%)
+        translateY(-3px)
+        scale(1.04);
+
+}
+
+
+#cardButton:active{
+
+    transform:
+        translateX(-50%)
+        scale(.93);
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(
+    max-width:600px
+){
+
+    #santaScene{
+
+        padding:
+            20px 15px 25px;
+
+    }
+
+
+    .santa-wrap{
+
+        width:94vw;
+
+        height:
+            51vh;
+
+    }
+
+
+    .santa{
+
+        width:
+            91vw;
+
+        max-height:
+            50vh;
+
+    }
+
+
+    .santa-title{
+
+        margin-top:
+            8px;
+
+        font-size:
+            clamp(
+                20px,
+                6vw,
+                29px
+            );
+
+    }
+
+
+    .image-button{
+
+        width:
+            120px;
+
+        margin-top:
+            22px;
+
+    }
+
+
+    /* -----------------------------
+       GLOBE
+    ----------------------------- */
+
+    #globeScene{
+
+        padding:
+            15px 10px;
+
+    }
+
+
+    .globe-area{
+
+        width:96vw;
+
+    }
+
+
+    .snow-globe{
+
+        width:
+            min(
+                92vw,
+                400px
+            );
+
+    }
+
+
+    .globe-message{
+
+        margin-top:
+            24px;
+
+        font-size:
+            17px;
+
+    }
+
+
+    /* -----------------------------
+       MERRY
+    ----------------------------- */
+
+    .happy{
+
+        top:
+            7%;
+
+        width:
+            88vw;
+
+    }
+
+
+    /* -----------------------------
+       FINAL MESSAGE
+    ----------------------------- */
+
+    .final-message{
+
+        bottom:
+            16%;
+
+        width:
+            calc(
+                100% - 35px
+            );
+
+        font-size:
+            17px;
+
+    }
+
+
+    #cardButton{
+
+        bottom:
+            7%;
+
+        width:
+            120px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL PHONE
+===================================================== */
+
+@media(
+    max-width:390px
+){
+
+    .santa-wrap{
+
+        height:
+            47vh;
+
+    }
+
+
+    .santa{
+
+        max-height:
+            46vh;
+
+    }
+
+
+    .santa-title{
+
+        font-size:
+            20px;
+
+    }
+
+
+    .image-button{
+
+        width:
+            110px;
+
+        margin-top:
+            18px;
+
+    }
+
+
+    .snow-globe{
+
+        width:
+            88vw;
+
+    }
+
+
+    .globe-message{
+
+        margin-top:
+            20px;
+
+        font-size:
+            16px;
+
+    }
+
+
+    .happy{
+
+        top:
+            8%;
+
+        width:
+            91vw;
+
+    }
+
+
+    .final-message{
+
+        bottom:
+            16%;
+
+        font-size:
+            16px;
+
+    }
+
+
+    #cardButton{
+
+        bottom:
+            7%;
+
+        width:
+            110px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SHORT PHONE
+===================================================== */
+
+@media(
+    max-height:700px
+){
+
+    #santaScene{
+
+        padding-top:
+            10px;
+
+    }
+
+
+    .santa-wrap{
+
+        height:
+            45vh;
+
+    }
+
+
+    .santa{
+
+        max-height:
+            43vh;
+
+    }
+
+
+    .santa-title{
+
+        margin-top:
+            5px;
+
+    }
+
+
+    .image-button{
+
+        margin-top:
+            14px;
+
+    }
+
+
+    .snow-globe{
+
+        width:
+            min(
+                62vh,
+                350px
+            );
+
+    }
+
+
+    .globe-message{
+
+        margin-top:
+            15px;
+
+    }
+
+
+    .happy{
+
+        top:
+            4%;
+
+    }
+
+
+    .final-message{
+
+        bottom:
+            15%;
+
+    }
+
+
+    #cardButton{
+
+        bottom:
+            5%;
+
+    }
+
+}
+
+
+/* =====================================================
+   VERY SHORT PHONE
+===================================================== */
+
+@media(
+    max-height:580px
+){
+
+    .santa-wrap{
+
+        height:
+            40vh;
+
+    }
+
+
+    .santa{
+
+        max-height:
+            38vh;
+
+    }
+
+
+    .santa-title{
+
+        font-size:
+            19px;
+
+    }
+
+
+    .image-button{
+
+        width:
+            100px;
+
+        margin-top:
+            10px;
+
+    }
+
+
+    .snow-globe{
+
+        width:
+            min(
+                55vh,
+                310px
+            );
+
+    }
+
+
+    .globe-message{
+
+        margin-top:
+            10px;
+
+        font-size:
+            14px;
+
+    }
+
+
+    .final-message{
+
+        bottom:
+            14%;
+
+        font-size:
+            15px;
+
+    }
+
+}
+
+</style>
 
 </head>
 
@@ -27,184 +1799,1077 @@
 <body>
 
 
-  <div class="background"></div>
+<!-- =====================================================
+     BACKGROUND SNOW
+===================================================== -->
+
+<div
+    class="background-snow"
+    id="backgroundSnow"
+></div>
 
 
-  <div class="book-wrapper">
 
-    <div
-      id="book"
-      class="book"
+<div class="container">
+
+
+    <!-- =================================================
+         SCENE 1
+         SANTA
+    ================================================== -->
+
+    <section
+        class="scene"
+        id="santaScene"
     >
 
 
-      <!-- =========================================
-           ปกหน้า
-      ========================================== -->
-
-      <div
-        class="page cover"
-        data-density="hard"
-      >
-
-        <img
-          src="images/1.png"
-          alt="ปกหน้า"
-        >
-
-      </div>
+        <div class="santa-wrap">
 
 
-      <!-- =========================================
-           หน้า 2
-      ========================================== -->
-
-      <div class="page">
-
-        <img
-          src="images/2.png"
-          alt="หน้า 2"
-        >
-
-      </div>
+            <div class="santa-glow"></div>
 
 
-      <!-- =========================================
-           หน้า 3
-      ========================================== -->
+            <div
+                class="santa-sparkle"
+            ></div>
 
-      <div class="page">
+            <div
+                class="santa-sparkle"
+            ></div>
 
-        <img
-          src="images/3.png"
-          alt="หน้า 3"
-        >
+            <div
+                class="santa-sparkle"
+            ></div>
 
-      </div>
+            <div
+                class="santa-sparkle"
+            ></div>
 
 
-      <!-- =========================================
-           หน้า 4
-      ========================================== -->
+            <img
+                src="santa.png"
+                class="santa"
+                alt="Santa"
+            >
 
-      <div class="page">
+
+        </div>
+
+
+
+        <div class="santa-title">
+
+            ซานต้ามีของขวัญมาส่งแล้ว
+
+        </div>
+
+
 
         <img
-          src="images/4.png"
-          alt="หน้า 4"
+            src="next.png"
+            class="image-button"
+            id="santaNext"
+            alt="ถัดไป"
         >
 
-      </div>
+
+    </section>
 
 
-      <!-- =========================================
-           หน้า 5
-      ========================================== -->
 
-      <div class="page">
+    <!-- =================================================
+         SCENE 2
+         SNOW GLOBE
+    ================================================== -->
+
+    <section
+        class="scene hidden"
+        id="globeScene"
+    >
+
+
+        <div class="globe-area">
+
+
+            <div
+                class="snow-globe"
+                id="snowGlobe"
+            >
+
+
+                <!-- ใช้ snowman.png รูปเดียว -->
+
+                <img
+                    src="snowman.png"
+                    class="snowman"
+                    alt="Snow Globe"
+                >
+
+
+                <!-- หิมะในลูกแก้ว -->
+
+                <div
+                    class="snow-layer"
+                    id="snowLayer"
+                ></div>
+
+
+            </div>
+
+
+
+            <!-- เปลี่ยนข้อความตามที่ขอ -->
+
+            <div
+                class="globe-message"
+                id="globeMessage"
+            >
+
+                แตะที่ลูกแก้วสิ
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             DARK OVERLAY
+        ================================================== -->
+
+        <div
+            class="christmas-overlay"
+            id="christmasOverlay"
+        ></div>
+
+
+
+        <!-- =================================================
+             MERRY CHRISTMAS
+        ================================================== -->
+
+        <div
+            class="happy"
+            id="happy"
+        >
+
+            <img
+                src="text4.png"
+                alt="Merry Christmas"
+            >
+
+        </div>
+
+
+
+        <!-- =================================================
+             FIREWORKS
+        ================================================== -->
+
+        <div
+            class="fireworks-layer"
+            id="fireworksLayer"
+        ></div>
+
+
+
+        <!-- =================================================
+             FINAL MESSAGE
+        ================================================== -->
+
+        <div
+            class="final-message"
+            id="finalMessage"
+        >
+
+            กดถัดไปเพื่ออ่านการ์ด
+
+        </div>
+
+
+
+        <!-- =================================================
+             NEXT
+        ================================================== -->
 
         <img
-          src="images/5.png"
-          alt="หน้า 5"
+            src="next.png"
+            class="image-button"
+            id="cardButton"
+            alt="ถัดไป"
+            style="display:none;"
         >
 
-      </div>
+
+    </section>
 
 
-      <!-- =========================================
-           หน้า 6
-      ========================================== -->
-
-      <div class="page">
-
-        <img
-          src="images/6.png"
-          alt="หน้า 6"
-        >
-
-      </div>
+</div>
 
 
-      <!-- =========================================
-           หน้า 7
-      ========================================== -->
 
-      <div class="page">
+<script>
 
-        <img
-          src="images/7.png"
-          alt="หน้า 7"
-        >
+/* =====================================================
+   ELEMENTS
+===================================================== */
 
-      </div>
-
-
-      <!-- =========================================
-           หน้า 8
-      ========================================== -->
-
-      <div class="page">
-
-        <img
-          src="images/8.png"
-          alt="หน้า 8"
-        >
-
-      </div>
+const santaScene =
+    document.getElementById(
+        "santaScene"
+    );
 
 
-      <!-- =========================================
-           หน้า 9
-      ========================================== -->
-
-      <div class="page">
-
-        <img
-          src="images/9.png"
-          alt="หน้า 9"
-        >
-
-      </div>
+const globeScene =
+    document.getElementById(
+        "globeScene"
+    );
 
 
-      <!-- =========================================
-           ปกหลัง
-      ========================================== -->
-
-      <div
-        class="page cover"
-        data-density="hard"
-      >
-
-        <img
-          src="images/10.png"
-          alt="ปกหลัง"
-        >
-
-      </div>
+const santaNext =
+    document.getElementById(
+        "santaNext"
+    );
 
 
-    </div>
-
-  </div>
-
-
-  <!-- =========================================
-       PAGE NUMBER
-  ========================================== -->
-
-  <div class="controls">
-
-    <span id="pageNum">
-      1 / 10
-    </span>
-
-  </div>
+const snowGlobe =
+    document.getElementById(
+        "snowGlobe"
+    );
 
 
-  <script
-    src="js/script.js"
-  ></script>
+const snowLayer =
+    document.getElementById(
+        "snowLayer"
+    );
+
+
+const happy =
+    document.getElementById(
+        "happy"
+    );
+
+
+const christmasOverlay =
+    document.getElementById(
+        "christmasOverlay"
+    );
+
+
+const fireworksLayer =
+    document.getElementById(
+        "fireworksLayer"
+    );
+
+
+const finalMessage =
+    document.getElementById(
+        "finalMessage"
+    );
+
+
+const cardButton =
+    document.getElementById(
+        "cardButton"
+    );
+
+
+const backgroundSnow =
+    document.getElementById(
+        "backgroundSnow"
+    );
+
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let christmasStarted =
+    false;
+
+let innerSnowInterval =
+    null;
+
+
+
+/* =====================================================
+   BACKGROUND SNOW
+===================================================== */
+
+function createBackgroundSnow(){
+
+    const snow =
+        document.createElement(
+            "div"
+        );
+
+
+    snow.className =
+        "bg-snow";
+
+
+    const size =
+        3 +
+        Math.random() * 7;
+
+
+    snow.style.width =
+        size + "px";
+
+
+    snow.style.height =
+        size + "px";
+
+
+    snow.style.left =
+        Math.random() * 100 +
+        "vw";
+
+
+    snow.style.setProperty(
+        "--bg-drift",
+        (
+            -40 +
+            Math.random() * 80
+        ) + "px"
+    );
+
+
+    snow.style.setProperty(
+        "--bg-drift-2",
+        (
+            -70 +
+            Math.random() * 140
+        ) + "px"
+    );
+
+
+    const duration =
+        5 +
+        Math.random() * 7;
+
+
+    snow.style.animationDuration =
+        duration + "s";
+
+
+    snow.style.animationDelay =
+        -Math.random() *
+        duration +
+        "s";
+
+
+    backgroundSnow.appendChild(
+        snow
+    );
+
+
+    setTimeout(
+        function(){
+
+            snow.remove();
+
+        },
+        (
+            duration + 2
+        ) * 1000
+    );
+
+}
+
+
+/* =====================================================
+   INITIAL BACKGROUND SNOW
+===================================================== */
+
+for(
+    let i = 0;
+    i < 50;
+    i++
+){
+
+    createBackgroundSnow();
+
+}
+
+
+setInterval(
+    function(){
+
+        createBackgroundSnow();
+
+    },
+    160
+);
+
+
+
+/* =====================================================
+   SANTA → GLOBE
+===================================================== */
+
+santaNext.addEventListener(
+    "click",
+    function(){
+
+        santaScene.classList.add(
+            "hidden"
+        );
+
+
+        setTimeout(
+            function(){
+
+                globeScene.classList.remove(
+                    "hidden"
+                );
+
+
+                startInnerSnow();
+
+            },
+            500
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   START INNER SNOW
+===================================================== */
+
+function startInnerSnow(){
+
+    if(
+        innerSnowInterval
+    ){
+
+        clearInterval(
+            innerSnowInterval
+        );
+
+    }
+
+
+    /* หิมะชุดแรก */
+
+    for(
+        let i = 0;
+        i < 40;
+        i++
+    ){
+
+        setTimeout(
+            function(){
+
+                createInnerSnow();
+
+            },
+            i * 50
+        );
+
+    }
+
+
+    /* หิมะตกต่อเนื่อง */
+
+    innerSnowInterval =
+        setInterval(
+            function(){
+
+                createInnerSnow();
+
+            },
+            130
+        );
+
+}
+
+
+
+/* =====================================================
+   CREATE INNER SNOW
+===================================================== */
+
+function createInnerSnow(){
+
+    const snow =
+        document.createElement(
+            "div"
+        );
+
+
+    snow.className =
+        "inner-snow";
+
+
+    const size =
+        2.5 +
+        Math.random() * 6;
+
+
+    snow.style.width =
+        size + "px";
+
+
+    snow.style.height =
+        size + "px";
+
+
+    snow.style.left =
+        Math.random() * 100 +
+        "%";
+
+
+    snow.style.setProperty(
+        "--snow-drift",
+        (
+            -16 +
+            Math.random() * 32
+        ) + "px"
+    );
+
+
+    snow.style.setProperty(
+        "--snow-drift-2",
+        (
+            -28 +
+            Math.random() * 56
+        ) + "px"
+    );
+
+
+    const duration =
+        2.4 +
+        Math.random() * 3;
+
+
+    snow.style.animationDuration =
+        duration + "s";
+
+
+    snow.style.animationDelay =
+        Math.random() * .35 +
+        "s";
+
+
+    snowLayer.appendChild(
+        snow
+    );
+
+
+    setTimeout(
+        function(){
+
+            snow.remove();
+
+        },
+        (
+            duration + 1
+        ) * 1000
+    );
+
+}
+
+
+
+/* =====================================================
+   CLICK GLOBE
+===================================================== */
+
+snowGlobe.addEventListener(
+    "click",
+    function(){
+
+        if(
+            christmasStarted
+        ){
+
+            return;
+
+        }
+
+
+        christmasStarted =
+            true;
+
+
+        /* ซ่อนข้อความแตะลูกแก้ว */
+
+        const globeMessage =
+            document.getElementById(
+                "globeMessage"
+            );
+
+
+        globeMessage.style.opacity =
+            "0";
+
+
+        /* ---------------------------------------------
+           ดำจาง ๆ ด้านหลัง
+        --------------------------------------------- */
+
+        setTimeout(
+            function(){
+
+                christmasOverlay.classList.add(
+                    "show"
+                );
+
+            },
+            150
+        );
+
+
+        /* ---------------------------------------------
+           Merry Christmas
+        --------------------------------------------- */
+
+        setTimeout(
+            function(){
+
+                happy.classList.add(
+                    "show"
+                );
+
+            },
+            300
+        );
+
+
+        /* ---------------------------------------------
+           พลุ
+        --------------------------------------------- */
+
+        startFireworks();
+
+
+        /* ---------------------------------------------
+           ข้อความ
+        --------------------------------------------- */
+
+        setTimeout(
+            function(){
+
+                finalMessage.classList.add(
+                    "show"
+                );
+
+            },
+            1100
+        );
+
+
+        /* ---------------------------------------------
+           ปุ่ม
+        --------------------------------------------- */
+
+        setTimeout(
+            function(){
+
+                cardButton.style.display =
+                    "block";
+
+            },
+            1500
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   FIREWORK SYSTEM
+===================================================== */
+
+function startFireworks(){
+
+    /*
+       ชุดแรกยิงเร็ว
+    */
+
+    createFirework(
+        20,
+        25,
+        105
+    );
+
+
+    setTimeout(
+        function(){
+
+            createFirework(
+                75,
+                22,
+                125
+            );
+
+        },
+        180
+    );
+
+
+    setTimeout(
+        function(){
+
+            createFirework(
+                50,
+                15,
+                145
+            );
+
+        },
+        360
+    );
+
+
+    setTimeout(
+        function(){
+
+            createFirework(
+                28,
+                40,
+                115
+            );
+
+        },
+        560
+    );
+
+
+    setTimeout(
+        function(){
+
+            createFirework(
+                82,
+                42,
+                120
+            );
+
+        },
+        750
+    );
+
+
+    setTimeout(
+        function(){
+
+            createFirework(
+                50,
+                30,
+                155
+            );
+
+        },
+        950
+    );
+
+
+    /*
+       ชุดใหญ่ปิดท้าย
+    */
+
+    setTimeout(
+        function(){
+
+            createFirework(
+                18,
+                28,
+                135
+            );
+
+            createFirework(
+                82,
+                27,
+                135
+            );
+
+            createFirework(
+                50,
+                18,
+                170
+            );
+
+        },
+        1250
+    );
+
+}
+
+
+
+/* =====================================================
+   CREATE FIREWORK
+===================================================== */
+
+function createFirework(
+    xPercent,
+    yPercent,
+    maxDistance
+){
+
+    const firework =
+        document.createElement(
+            "div"
+        );
+
+
+    firework.className =
+        "firework";
+
+
+    firework.style.left =
+        xPercent + "vw";
+
+
+    firework.style.top =
+        yPercent + "vh";
+
+
+    fireworksLayer.appendChild(
+        firework
+    );
+
+
+    const colors = [
+
+        "#ff3b5c",
+        "#ffcc33",
+        "#43e7ff",
+        "#b46cff",
+        "#ff71c8",
+        "#6effa8",
+        "#ffffff",
+        "#ff8b3d",
+        "#7da7ff"
+
+    ];
+
+
+    /*
+       สุ่มสีของพลุ
+    */
+
+    const mainColor =
+        colors[
+            Math.floor(
+                Math.random() *
+                colors.length
+            )
+        ];
+
+
+    /*
+       วงแรก
+    */
+
+    createFireworkRing(
+        firework,
+        48,
+        maxDistance,
+        mainColor,
+        0
+    );
+
+
+    /*
+       วงที่สอง
+       ทำให้พลุดูใหญ่ขึ้น
+    */
+
+    setTimeout(
+        function(){
+
+            createFireworkRing(
+                firework,
+                34,
+                maxDistance * .68,
+                colors[
+                    Math.floor(
+                        Math.random() *
+                        colors.length
+                    )
+                ],
+                0
+            );
+
+        },
+        100
+    );
+
+
+    /*
+       เก็บกวาด
+    */
+
+    setTimeout(
+        function(){
+
+            firework.remove();
+
+        },
+        2400
+    );
+
+}
+
+
+
+/* =====================================================
+   FIREWORK RING
+===================================================== */
+
+function createFireworkRing(
+    firework,
+    particleCount,
+    distance,
+    color,
+    delay
+){
+
+    for(
+        let i = 0;
+        i < particleCount;
+        i++
+    ){
+
+        const particle =
+            document.createElement(
+                "div"
+            );
+
+
+        particle.className =
+            "firework-particle";
+
+
+        const angle =
+            (
+                Math.PI * 2
+            ) *
+            (
+                i /
+                particleCount
+            );
+
+
+        /*
+           เพิ่มความไม่สมมาตร
+           ให้เหมือนพลุจริง
+        */
+
+        const randomDistance =
+            distance *
+            (
+                .7 +
+                Math.random() * .5
+            );
+
+
+        const moveX =
+            Math.cos(angle) *
+            randomDistance;
+
+
+        const moveY =
+            Math.sin(angle) *
+            randomDistance;
+
+
+        particle.style.setProperty(
+            "--x",
+            moveX + "px"
+        );
+
+
+        particle.style.setProperty(
+            "--y",
+            moveY + "px"
+        );
+
+
+        /*
+           สี
+        */
+
+        particle.style.color =
+            color;
+
+
+        particle.style.background =
+            color;
+
+
+        /*
+           ขนาด
+        */
+
+        const size =
+            2 +
+            Math.random() * 4;
+
+
+        particle.style.width =
+            size + "px";
+
+
+        particle.style.height =
+            size + "px";
+
+
+        /*
+           ความเร็วต่างกัน
+        */
+
+        const duration =
+            1.1 +
+            Math.random() * .65;
+
+
+        particle.style.animationDuration =
+            duration + "s";
+
+
+        particle.style.animationDelay =
+            delay +
+            (
+                Math.random() * .08
+            ) +
+            "s";
+
+
+        firework.appendChild(
+            particle
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   NEXT → LETTER
+===================================================== */
+
+cardButton.addEventListener(
+    "click",
+    function(){
+
+        window.location.href =
+            "letter.html";
+
+    }
+);
+
+</script>
 
 
 </body>

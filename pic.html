@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
+
+  <title>ความทรงจำของเรา</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    /* =====================================================
+       RESET
+    ===================================================== */
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    body {
+
+      font-family: "Prompt", sans-serif;
+
+      background-image: url("bg.png");
+
+      background-size: cover;
+
+      background-position: center;
+
+      background-repeat: no-repeat;
+
+      background-attachment: fixed;
+
+      overflow-x: hidden;
+
+      touch-action: manipulation;
+    }
+
+
+    /* =====================================================
+       PAGE
+    ===================================================== */
+
+    .page {
+
+      position: relative;
+
+      width: 100%;
+
+      min-height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      padding: 20px 15px 50px;
+
+      overflow: hidden;
+    }
+
+
+    /* =====================================================
+       TITLE
+    ===================================================== */
+
+    .title-area {
+
+      position: relative;
+
+      width: 100%;
+
+      max-width: 435px;
+
+      display: flex;
+
+      justify-content: center;
+
+      margin-bottom: 10px;
+
+      z-index: 20;
+    }
+
+
+    .title-image {
+
+      width: min(80%, 330px);
+
+      height: auto;
+
+      display: block;
+
+      user-select: none;
+
+      -webkit-user-drag: none;
+
+      filter:
+        drop-shadow(
+          0 5px 10px
+          rgba(0, 0, 0, .18)
+        );
+    }
+
+
+    /* =====================================================
+       MEMORY PHOTO AREA
+
+       photo.png = 1200 x 1800
+       ratio = 2 : 3
+    ===================================================== */
+
+    .memory-stage {
+
+      position: relative;
+
+      width: min(88vw, 400px);
+
+      aspect-ratio: 2 / 3;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      z-index: 20;
+    }
+
+
+    /* =====================================================
+       PHOTO
+    ===================================================== */
+
+    .memory-photo {
+
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      opacity: 1;
+
+      filter: none;
+
+      user-select: none;
+
+      -webkit-user-select: none;
+
+      -webkit-user-drag: none;
+
+      cursor: pointer;
+
+      z-index: 1;
+
+      animation:
+        photoAppear
+        .9s
+        cubic-bezier(.22, 1, .36, 1)
+        forwards;
+    }
+
+
+    @keyframes photoAppear {
+
+      0% {
+
+        opacity: 0;
+
+        transform:
+          scale(.92)
+          translateY(20px);
+      }
+
+      70% {
+
+        opacity: 1;
+
+        transform:
+          scale(1.02)
+          translateY(-3px);
+      }
+
+      100% {
+
+        opacity: 1;
+
+        transform:
+          scale(1)
+          translateY(0);
+      }
+    }
+
+
+    /* =====================================================
+       FROST CANVAS
+    ===================================================== */
+
+    #frostCanvas {
+
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      z-index: 5;
+
+      cursor: grab;
+
+      touch-action: none;
+
+      user-select: none;
+
+      -webkit-user-select: none;
+    }
+
+
+    #frostCanvas:active {
+
+      cursor: grabbing;
+    }
+
+
+    /* =====================================================
+       FROST SHINE
+    ===================================================== */
+
+    .frost-shine {
+
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 6;
+
+      pointer-events: none;
+
+      opacity: .6;
+
+      background:
+        linear-gradient(
+          120deg,
+          transparent 20%,
+          rgba(255, 255, 255, .5) 45%,
+          transparent 70%
+        );
+
+      transform:
+        translateX(-120%);
+
+      animation:
+        frostShine
+        3.5s
+        ease-in-out
+        infinite;
+    }
+
+
+    @keyframes frostShine {
+
+      0% {
+        transform:
+          translateX(-120%);
+      }
+
+      45% {
+        transform:
+          translateX(120%);
+      }
+
+      100% {
+        transform:
+          translateX(120%);
+      }
+    }
+
+
+    .memory-stage.revealed
+    .frost-shine {
+
+      opacity: 0;
+
+      animation: none;
+
+      transition: none;
+    }
+
+
+    /* =====================================================
+       PHOTO BOUNCE
+    ===================================================== */
+
+    .memory-stage.photo-bounce
+    .memory-photo {
+
+      animation:
+        photoBounce
+        1s
+        cubic-bezier(.2, .9, .3, 1.2)
+        forwards;
+    }
+
+
+    @keyframes photoBounce {
+
+      0% {
+
+        transform:
+          scale(1);
+      }
+
+      20% {
+
+        transform:
+          scale(1.06)
+          rotate(-.7deg);
+      }
+
+      40% {
+
+        transform:
+          scale(.97)
+          rotate(.7deg);
+      }
+
+      60% {
+
+        transform:
+          scale(1.035)
+          rotate(-.3deg);
+      }
+
+      80% {
+
+        transform:
+          scale(.99);
+      }
+
+      100% {
+
+        transform:
+          scale(1);
+      }
+    }
+
+
+    /* =====================================================
+       SPARKLES
+    ===================================================== */
+
+    .sparkle-container {
+
+      position: absolute;
+
+      inset: -60px;
+
+      pointer-events: none;
+
+      z-index: 30;
+
+      overflow: visible;
+    }
+
+
+    .sparkle {
+
+      position: absolute;
+
+      width: 6px;
+
+      height: 6px;
+
+      border-radius: 50%;
+
+      background: white;
+
+      box-shadow:
+        0 0 8px white,
+        0 0 18px white;
+
+      opacity: 0;
+
+      animation:
+        sparklePop
+        1.4s
+        ease-out
+        forwards;
+    }
+
+
+    @keyframes sparklePop {
+
+      0% {
+
+        opacity: 0;
+
+        transform:
+          scale(.2);
+      }
+
+      25% {
+
+        opacity: 1;
+
+        transform:
+          scale(1.4);
+      }
+
+      70% {
+
+        opacity: .8;
+      }
+
+      100% {
+
+        opacity: 0;
+
+        transform:
+          scale(0)
+          translateY(-25px);
+      }
+    }
+
+
+    /* =====================================================
+       FIREWORK CANVAS
+
+       โปร่งใส
+       ไม่ทำให้รูปมืด
+    ===================================================== */
+
+    #fireworksCanvas {
+
+      position: fixed;
+
+      inset: 0;
+
+      width: 100vw;
+
+      height: 100vh;
+
+      z-index: 500;
+
+      pointer-events: none;
+
+      background: transparent;
+    }
+
+
+    /* =====================================================
+       BACKGROUND SNOW
+
+       อยู่ต่ำกว่าพลุ
+    ===================================================== */
+
+    #snow-layer {
+
+      position: fixed;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      pointer-events: none;
+
+      z-index: 100;
+
+      overflow: hidden;
+    }
+
+
+    .snowflake {
+
+      position: absolute;
+
+      top: -20px;
+
+      color: white;
+
+      font-size: 10px;
+
+      opacity: .8;
+
+      text-shadow:
+        0 0 5px
+        rgba(255, 255, 255, .8);
+
+      animation:
+        snowFall
+        linear
+        infinite;
+
+      user-select: none;
+    }
+
+
+    @keyframes snowFall {
+
+      0% {
+
+        transform:
+          translate3d(
+            0,
+            -20px,
+            0
+          )
+          rotate(0deg);
+      }
+
+      50% {
+
+        transform:
+          translate3d(
+            25px,
+            50vh,
+            0
+          )
+          rotate(180deg);
+      }
+
+      100% {
+
+        transform:
+          translate3d(
+            -20px,
+            110vh,
+            0
+          )
+          rotate(360deg);
+      }
+    }
+
+
+    /* =====================================================
+       LIGHTBOX
+    ===================================================== */
+
+    .lightbox {
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 1000;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 20px;
+
+      background:
+        rgba(0, 0, 0, .88);
+
+      opacity: 0;
+
+      visibility: hidden;
+
+      transition:
+        opacity .3s ease,
+        visibility .3s ease;
+
+      cursor: pointer;
+    }
+
+
+    .lightbox.show {
+
+      opacity: 1;
+
+      visibility: visible;
+    }
+
+
+    .lightbox img {
+
+      max-width: 94vw;
+
+      max-height: 90vh;
+
+      width: auto;
+
+      height: auto;
+
+      object-fit: contain;
+
+      border-radius: 5px;
+
+      box-shadow:
+        0 20px 70px
+        rgba(0, 0, 0, .65);
+
+      transform:
+        scale(.85);
+
+      transition:
+        transform .35s
+        cubic-bezier(.2, .9, .3, 1.2);
+    }
+
+
+    .lightbox.show img {
+
+      transform:
+        scale(1);
+    }
+
+
+    .lightbox-close {
+
+      position: absolute;
+
+      top: 20px;
+
+      right: 20px;
+
+      width: 42px;
+
+      height: 42px;
+
+      border: none;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255, 255, 255, .18);
+
+      color: white;
+
+      font-size: 25px;
+
+      cursor: pointer;
+
+      z-index: 5;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 480px) {
+
+      .page {
+
+        padding-top: 15px;
+      }
+
+
+      .title-image {
+
+        width: 75%;
+      }
+
+
+      .memory-stage {
+
+        width:
+          min(88vw, 380px);
+      }
+    }
+
+
+    /* =====================================================
+       SHORT SCREEN
+    ===================================================== */
+
+    @media (max-height: 700px) {
+
+      .page {
+
+        padding-top: 8px;
+      }
+
+
+      .title-area {
+
+        margin-bottom: 3px;
+      }
+
+
+      .memory-stage {
+
+        width:
+          min(70vw, 300px);
+      }
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       BACKGROUND SNOW
+  ===================================================== -->
+
+  <div id="snow-layer"></div>
+
+
+  <!-- =====================================================
+       FIREWORKS
+  ===================================================== -->
+
+  <canvas
+    id="fireworksCanvas"
+  ></canvas>
+
+
+  <!-- =====================================================
+       MAIN PAGE
+  ===================================================== -->
+
+  <main class="page">
+
+
+    <!-- ===================================================
+         TITLE
+    ==================================================== -->
+
+    <div class="title-area">
+
+      <img
+        src="text3.png"
+        class="title-image"
+        alt="ความทรงจำของเรา"
+        draggable="false"
+      >
+
+    </div>
+
+
+    <!-- ===================================================
+         MEMORY PHOTO
+    ==================================================== -->
+
+    <section
+      class="memory-stage"
+      id="memoryStage"
+    >
+
+
+      <!-- PHOTO -->
+
+      <img
+        src="photo.png"
+        id="memoryPhoto"
+        class="memory-photo"
+        alt="ความทรงจำ"
+        draggable="false"
+      >
+
+
+      <!-- FROST -->
+
+      <canvas
+        id="frostCanvas"
+      ></canvas>
+
+
+      <!-- FROST LIGHT -->
+
+      <div
+        class="frost-shine"
+      ></div>
+
+
+      <!-- SPARKLES -->
+
+      <div
+        class="sparkle-container"
+        id="sparkleContainer"
+      ></div>
+
+
+    </section>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       LIGHTBOX
+  ===================================================== -->
+
+  <div
+    class="lightbox"
+    id="lightbox"
+  >
+
+    <button
+      class="lightbox-close"
+      id="lightboxClose"
+      aria-label="ปิด"
+    >
+      ×
+    </button>
+
+
+    <img
+      id="lightboxImage"
+      src="photo.png"
+      alt="ความทรงจำ"
+      draggable="false"
+    >
+
+  </div>
+
+
+  <script>
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
+
+    const memoryStage =
+      document.getElementById(
+        "memoryStage"
+      );
+
+
+    const memoryPhoto =
+      document.getElementById(
+        "memoryPhoto"
+      );
+
+
+    const frostCanvas =
+      document.getElementById(
+        "frostCanvas"
+      );
+
+
+    const frostCtx =
+      frostCanvas.getContext(
+        "2d",
+        {
+          willReadFrequently: true
+        }
+      );
+
+
+    const fireworksCanvas =
+      document.getElementById(
+        "fireworksCanvas"
+      );
+
+
+    const fireworksCtx =
+      fireworksCanvas.getContext(
+        "2d"
+      );
+
+
+    const sparkleContainer =
+      document.getElementById(
+        "sparkleContainer"
+      );
+
+
+    const snowLayer =
+      document.getElementById(
+        "snow-layer"
+      );
+
+
+    const lightbox =
+      document.getElementById(
+        "lightbox"
+      );
+
+
+    const lightboxImage =
+      document.getElementById(
+        "lightboxImage"
+      );
+
+
+    const lightboxClose =
+      document.getElementById(
+        "lightboxClose"
+      );
+
+
+    /* =====================================================
+       STATE
+    ===================================================== */
+
+    let revealed = false;
+
+    let isRubbing = false;
+
+    let lastX = 0;
+
+    let lastY = 0;
+
+    let revealCounter = 0;
+
+
+    /* =====================================================
+       FROST CANVAS
+    ===================================================== */
+
+    function resizeFrostCanvas() {
+
+      const rect =
+        memoryStage.getBoundingClientRect();
+
+
+      const dpr =
+        Math.min(
+          window.devicePixelRatio || 1,
+          2
+        );
+
+
+      frostCanvas.width =
+        Math.round(
+          rect.width * dpr
+        );
+
+
+      frostCanvas.height =
+        Math.round(
+          rect.height * dpr
+        );
+
+
+      frostCanvas.style.width =
+        rect.width + "px";
+
+
+      frostCanvas.style.height =
+        rect.height + "px";
+
+
+      frostCtx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+      );
+
+
+      if (!revealed) {
+
+        drawFrost();
+      }
+    }
+
+
+    /* =====================================================
+       DRAW FROST
+    ===================================================== */
+
+    function drawFrost() {
+
+      const width =
+        memoryStage.clientWidth;
+
+
+      const height =
+        memoryStage.clientHeight;
+
+
+      frostCtx.clearRect(
+        0,
+        0,
+        width,
+        height
+      );
+
+
+      /* -----------------------------------------
+         ICE BASE
+      ----------------------------------------- */
+
+      const gradient =
+        frostCtx.createLinearGradient(
+          0,
+          0,
+          width,
+          height
+        );
+
+
+      gradient.addColorStop(
+        0,
+        "rgba(248,253,255,.98)"
+      );
+
+
+      gradient.addColorStop(
+        .3,
+        "rgba(220,242,252,.96)"
+      );
+
+
+      gradient.addColorStop(
+        .65,
+        "rgba(188,225,243,.94)"
+      );
+
+
+      gradient.addColorStop(
+        1,
+        "rgba(240,250,255,.98)"
+      );
+
+
+      frostCtx.fillStyle =
+        gradient;
+
+
+      frostCtx.fillRect(
+        0,
+        0,
+        width,
+        height
+      );
+
+
+      /* -----------------------------------------
+         SOFT SNOW
+      ----------------------------------------- */
+
+      for (
+        let i = 0;
+        i < 110;
+        i++
+      ) {
+
+        const x =
+          Math.random() *
+          width;
+
+
+        const y =
+          Math.random() *
+          height;
+
+
+        const radius =
+          8 +
+          Math.random() * 35;
+
+
+        const snow =
+          frostCtx.createRadialGradient(
+            x,
+            y,
+            0,
+            x,
+            y,
+            radius
+          );
+
+
+        snow.addColorStop(
+          0,
+          "rgba(255,255,255,.75)"
+        );
+
+
+        snow.addColorStop(
+          .45,
+          "rgba(255,255,255,.3)"
+        );
+
+
+        snow.addColorStop(
+          1,
+          "rgba(255,255,255,0)"
+        );
+
+
+        frostCtx.fillStyle =
+          snow;
+
+
+        frostCtx.beginPath();
+
+
+        frostCtx.arc(
+          x,
+          y,
+          radius,
+          0,
+          Math.PI * 2
+        );
+
+
+        frostCtx.fill();
+      }
+
+
+      /* -----------------------------------------
+         ICE CRYSTALS
+      ----------------------------------------- */
+
+      frostCtx.strokeStyle =
+        "rgba(255,255,255,.5)";
+
+
+      frostCtx.lineWidth =
+        1.2;
+
+
+      for (
+        let i = 0;
+        i < 35;
+        i++
+      ) {
+
+        const x =
+          Math.random() *
+          width;
+
+
+        const y =
+          Math.random() *
+          height;
+
+
+        const size =
+          8 +
+          Math.random() * 20;
+
+
+        frostCtx.beginPath();
+
+
+        frostCtx.moveTo(
+          x - size,
+          y
+        );
+
+
+        frostCtx.lineTo(
+          x + size,
+          y
+        );
+
+
+        frostCtx.moveTo(
+          x,
+          y - size
+        );
+
+
+        frostCtx.lineTo(
+          x,
+          y + size
+        );
+
+
+        frostCtx.moveTo(
+          x - size * .7,
+          y - size * .7
+        );
+
+
+        frostCtx.lineTo(
+          x + size * .7,
+          y + size * .7
+        );
+
+
+        frostCtx.moveTo(
+          x + size * .7,
+          y - size * .7
+        );
+
+
+        frostCtx.lineTo(
+          x - size * .7,
+          y + size * .7
+        );
+
+
+        frostCtx.stroke();
+      }
+
+
+      /* -----------------------------------------
+         SNOW PARTICLES
+      ----------------------------------------- */
+
+      for (
+        let i = 0;
+        i < 120;
+        i++
+      ) {
+
+        const x =
+          Math.random() *
+          width;
+
+
+        const y =
+          Math.random() *
+          height;
+
+
+        const radius =
+          .5 +
+          Math.random() * 2.5;
+
+
+        frostCtx.fillStyle =
+          "rgba(255,255,255,.8)";
+
+
+        frostCtx.beginPath();
+
+
+        frostCtx.arc(
+          x,
+          y,
+          radius,
+          0,
+          Math.PI * 2
+        );
+
+
+        frostCtx.fill();
+      }
+    }
+
+
+    /* =====================================================
+       POINTER POSITION
+    ===================================================== */
+
+    function getPointerPosition(
+      event
+    ) {
+
+      const rect =
+        frostCanvas.getBoundingClientRect();
+
+
+      let clientX;
+
+      let clientY;
+
+
+      if (
+        event.touches &&
+        event.touches.length
+      ) {
+
+        clientX =
+          event.touches[0].clientX;
+
+        clientY =
+          event.touches[0].clientY;
+
+      } else {
+
+        clientX =
+          event.clientX;
+
+        clientY =
+          event.clientY;
+      }
+
+
+      return {
+
+        x:
+          clientX -
+          rect.left,
+
+        y:
+          clientY -
+          rect.top
+
+      };
+    }
+
+
+    /* =====================================================
+       ERASE FROST
+    ===================================================== */
+
+    function eraseFrost(
+      x,
+      y
+    ) {
+
+      if (revealed) return;
+
+
+      frostCtx.save();
+
+
+      frostCtx.globalCompositeOperation =
+        "destination-out";
+
+
+      const radius = 42;
+
+
+      const brush =
+        frostCtx.createRadialGradient(
+          x,
+          y,
+          0,
+          x,
+          y,
+          radius
+        );
+
+
+      brush.addColorStop(
+        0,
+        "rgba(0,0,0,1)"
+      );
+
+
+      brush.addColorStop(
+        .45,
+        "rgba(0,0,0,.95)"
+      );
+
+
+      brush.addColorStop(
+        .75,
+        "rgba(0,0,0,.55)"
+      );
+
+
+      brush.addColorStop(
+        1,
+        "rgba(0,0,0,0)"
+      );
+
+
+      frostCtx.fillStyle =
+        brush;
+
+
+      frostCtx.beginPath();
+
+
+      frostCtx.arc(
+        x,
+        y,
+        radius,
+        0,
+        Math.PI * 2
+      );
+
+
+      frostCtx.fill();
+
+
+      frostCtx.restore();
+
+
+      checkReveal();
+    }
+
+
+    /* =====================================================
+       CHECK REVEAL
+    ===================================================== */
+
+    function checkReveal() {
+
+      revealCounter++;
+
+
+      if (
+        revealCounter % 5 !== 0
+      ) {
+
+        return;
+      }
+
+
+      const width =
+        frostCanvas.width;
+
+
+      const height =
+        frostCanvas.height;
+
+
+      const imageData =
+        frostCtx.getImageData(
+          0,
+          0,
+          width,
+          height
+        );
+
+
+      const data =
+        imageData.data;
+
+
+      let clearPixels = 0;
+
+      let totalPixels = 0;
+
+
+      const step = 10;
+
+
+      for (
+        let y = 0;
+        y < height;
+        y += step
+      ) {
+
+        for (
+          let x = 0;
+          x < width;
+          x += step
+        ) {
+
+          const index =
+            (
+              y *
+              width +
+              x
+            ) * 4;
+
+
+          const alpha =
+            data[index + 3];
+
+
+          totalPixels++;
+
+
+          if (
+            alpha < 35
+          ) {
+
+            clearPixels++;
+          }
+        }
+      }
+
+
+      const percentage =
+        clearPixels /
+        totalPixels;
+
+
+      if (
+        percentage >= .72
+      ) {
+
+        revealPhoto();
+      }
+    }
+
+
+    /* =====================================================
+       REVEAL PHOTO
+    ===================================================== */
+
+    function revealPhoto() {
+
+      if (revealed) return;
+
+
+      revealed = true;
+
+
+      frostCtx.clearRect(
+        0,
+        0,
+        memoryStage.clientWidth,
+        memoryStage.clientHeight
+      );
+
+
+      frostCanvas.style.pointerEvents =
+        "none";
+
+
+      memoryStage.classList.add(
+        "revealed"
+      );
+
+
+      memoryPhoto.style.opacity =
+        "1";
+
+
+      memoryPhoto.style.filter =
+        "none";
+
+
+      memoryStage.classList.remove(
+        "photo-bounce"
+      );
+
+
+      void memoryStage.offsetWidth;
+
+
+      memoryStage.classList.add(
+        "photo-bounce"
+      );
+
+
+      createSparkles();
+
+
+      /*
+        พลุเริ่มหลังรูปเด้งเล็กน้อย
+      */
+
+      setTimeout(
+        () => {
+
+          startEpicFireworks();
+
+        },
+        350
+      );
+    }
+
+
+    /* =====================================================
+       RUB START
+    ===================================================== */
+
+    function startRub(
+      event
+    ) {
+
+      if (revealed) return;
+
+
+      isRubbing = true;
+
+
+      const pos =
+        getPointerPosition(
+          event
+        );
+
+
+      lastX = pos.x;
+
+      lastY = pos.y;
+
+
+      eraseFrost(
+        pos.x,
+        pos.y
+      );
+
+
+      if (
+        event.cancelable
+      ) {
+
+        event.preventDefault();
+      }
+    }
+
+
+    /* =====================================================
+       RUB MOVE
+    ===================================================== */
+
+    function moveRub(
+      event
+    ) {
+
+      if (
+        !isRubbing ||
+        revealed
+      ) {
+
+        return;
+      }
+
+
+      const pos =
+        getPointerPosition(
+          event
+        );
+
+
+      const dx =
+        pos.x -
+        lastX;
+
+
+      const dy =
+        pos.y -
+        lastY;
+
+
+      const distance =
+        Math.sqrt(
+          dx * dx +
+          dy * dy
+        );
+
+
+      const steps =
+        Math.max(
+          1,
+          Math.ceil(
+            distance / 10
+          )
+        );
+
+
+      for (
+        let i = 1;
+        i <= steps;
+        i++
+      ) {
+
+        const x =
+          lastX +
+          dx *
+          (i / steps);
+
+
+        const y =
+          lastY +
+          dy *
+          (i / steps);
+
+
+        eraseFrost(
+          x,
+          y
+        );
+      }
+
+
+      lastX = pos.x;
+
+      lastY = pos.y;
+
+
+      if (
+        event.cancelable
+      ) {
+
+        event.preventDefault();
+      }
+    }
+
+
+    /* =====================================================
+       RUB STOP
+    ===================================================== */
+
+    function stopRub() {
+
+      isRubbing = false;
+    }
+
+
+    /* =====================================================
+       MOUSE EVENTS
+    ===================================================== */
+
+    frostCanvas.addEventListener(
+      "mousedown",
+      startRub
+    );
+
+
+    window.addEventListener(
+      "mousemove",
+      moveRub
+    );
+
+
+    window.addEventListener(
+      "mouseup",
+      stopRub
+    );
+
+
+    /* =====================================================
+       TOUCH EVENTS
+    ===================================================== */
+
+    frostCanvas.addEventListener(
+      "touchstart",
+      startRub,
+      {
+        passive: false
+      }
+    );
+
+
+    frostCanvas.addEventListener(
+      "touchmove",
+      moveRub,
+      {
+        passive: false
+      }
+    );
+
+
+    frostCanvas.addEventListener(
+      "touchend",
+      stopRub,
+      {
+        passive: true
+      }
+    );
+
+
+    /* =====================================================
+       SPARKLES
+    ===================================================== */
+
+    function createSparkles() {
+
+      sparkleContainer.innerHTML =
+        "";
+
+
+      for (
+        let i = 0;
+        i < 40;
+        i++
+      ) {
+
+        const sparkle =
+          document.createElement(
+            "div"
+          );
+
+
+        sparkle.className =
+          "sparkle";
+
+
+        sparkle.style.left =
+          (
+            5 +
+            Math.random() * 90
+          ) + "%";
+
+
+        sparkle.style.top =
+          (
+            5 +
+            Math.random() * 90
+          ) + "%";
+
+
+        sparkle.style.width =
+          (
+            3 +
+            Math.random() * 7
+          ) + "px";
+
+
+        sparkle.style.height =
+          sparkle.style.width;
+
+
+        sparkle.style.animationDelay =
+          (
+            Math.random() * .8
+          ) + "s";
+
+
+        sparkleContainer.appendChild(
+          sparkle
+        );
+      }
+    }
+
+
+    /* =====================================================
+       =====================================================
+       PREMIUM FIREWORK SYSTEM
+       =====================================================
+       ===================================================== */
+
+
+    let fireworks = [];
+
+    let sparks = [];
+
+    let fireworksRunning = false;
+
+    let fireworksAnimationStarted = false;
+
+    let fireworksEndTime = 0;
+
+
+    /* =====================================================
+       COLORS
+    ===================================================== */
+
+    const fireworkColors = [
+
+      "#ffffff",
+
+      "#ffd6f6",
+
+      "#ff8fdc",
+
+      "#ff5fc8",
+
+      "#c9a0ff",
+
+      "#9c7cff",
+
+      "#78dcff",
+
+      "#7cecff",
+
+      "#ffe58a",
+
+      "#fff4c7"
+
+    ];
+
+
+    /* =====================================================
+       FIREWORK RESIZE
+    ===================================================== */
+
+    function resizeFireworks() {
+
+      const dpr =
+        Math.min(
+          window.devicePixelRatio || 1,
+          1.5
+        );
+
+
+      fireworksCanvas.width =
+        Math.floor(
+          window.innerWidth *
+          dpr
+        );
+
+
+      fireworksCanvas.height =
+        Math.floor(
+          window.innerHeight *
+          dpr
+        );
+
+
+      fireworksCanvas.style.width =
+        window.innerWidth +
+        "px";
+
+
+      fireworksCanvas.style.height =
+        window.innerHeight +
+        "px";
+
+
+      fireworksCtx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+      );
+    }
+
+
+    /* =====================================================
+       CREATE ROCKET
+    ===================================================== */
+
+    function createRocket() {
+
+      const startX =
+        window.innerWidth *
+        (
+          .18 +
+          Math.random() * .64
+        );
+
+
+      const targetY =
+        window.innerHeight *
+        (
+          .18 +
+          Math.random() * .38
+        );
+
+
+      const color =
+        fireworkColors[
+          Math.floor(
+            Math.random() *
+            fireworkColors.length
+          )
+        ];
+
+
+      fireworks.push({
+
+        x:
+          startX,
+
+        y:
+          window.innerHeight + 20,
+
+        targetY:
+
+          targetY,
+
+        vx:
+          (
+            Math.random() - .5
+          ) * .7,
+
+        vy:
+          -(
+            8.5 +
+            Math.random() * 2
+          ),
+
+        color:
+
+          color,
+
+        trail:
+
+          [],
+
+        alive:
+
+          true
+
+      });
+    }
+
+
+    /* =====================================================
+       EXPLODE FIREWORK
+    ===================================================== */
+
+    function explodeFirework(
+      rocket
+    ) {
+
+      const x =
+        rocket.x;
+
+
+      const y =
+        rocket.y;
+
+
+      const color =
+        rocket.color;
+
+
+      /* -----------------------------------------
+         MAIN BURST
+      ----------------------------------------- */
+
+      const particleCount = 42;
+
+
+      for (
+        let i = 0;
+        i < particleCount;
+        i++
+      ) {
+
+        const angle =
+          (
+            Math.PI * 2 *
+            i /
+            particleCount
+          ) +
+          (
+            Math.random() *
+            .08
+          );
+
+
+        const speed =
+          2.1 +
+          Math.random() * 3.5;
+
+
+        sparks.push({
+
+          type:
+            "particle",
+
+          x:
+            x,
+
+          y:
+            y,
+
+          vx:
+            Math.cos(angle) *
+            speed,
+
+          vy:
+            Math.sin(angle) *
+            speed,
+
+          life:
+            48 +
+            Math.random() * 24,
+
+          maxLife:
+            72,
+
+          size:
+            1.2 +
+            Math.random() * 1.8,
+
+          color:
+            color,
+
+          gravity:
+            .045,
+
+          friction:
+            .982
+        });
+      }
+
+
+      /* -----------------------------------------
+         SECONDARY BURST
+      ----------------------------------------- */
+
+      for (
+        let i = 0;
+        i < 22;
+        i++
+      ) {
+
+        const angle =
+          Math.random() *
+          Math.PI * 2;
+
+
+        const speed =
+          1 +
+          Math.random() * 2.4;
+
+
+        sparks.push({
+
+          type:
+            "particle",
+
+          x:
+            x,
+
+          y:
+            y,
+
+          vx:
+            Math.cos(angle) *
+            speed,
+
+          vy:
+            Math.sin(angle) *
+            speed,
+
+          life:
+            35 +
+            Math.random() * 25,
+
+          maxLife:
+            60,
+
+          size:
+            .8 +
+            Math.random() * 1.4,
+
+          color:
+            "#ffffff",
+
+          gravity:
+            .035,
+
+          friction:
+            .985
+        });
+      }
+
+
+      /* -----------------------------------------
+         OUTER RING
+      ----------------------------------------- */
+
+      sparks.push({
+
+        type:
+          "ring",
+
+        x:
+          x,
+
+        y:
+          y,
+
+        radius:
+          3,
+
+        maxRadius:
+          65 +
+          Math.random() * 35,
+
+        life:
+          32,
+
+        maxLife:
+          32,
+
+        color:
+          color
+
+      });
+
+
+      /* -----------------------------------------
+         FLASH
+      ----------------------------------------- */
+
+      sparks.push({
+
+        type:
+          "flash",
+
+        x:
+          x,
+
+        y:
+          y,
+
+        radius:
+          5,
+
+        life:
+          14,
+
+        maxLife:
+          14,
+
+        color:
+          "#ffffff"
+
+      });
+
+
+      /* -----------------------------------------
+         STAR BURSTS
+      ----------------------------------------- */
+
+      for (
+        let i = 0;
+        i < 8;
+        i++
+      ) {
+
+        const angle =
+          Math.random() *
+          Math.PI * 2;
+
+
+        const distance =
+          25 +
+          Math.random() * 35;
+
+
+        sparks.push({
+
+          type:
+            "star",
+
+          x:
+            x +
+            Math.cos(angle) *
+            distance,
+
+          y:
+            y +
+            Math.sin(angle) *
+            distance,
+
+          vx:
+            Math.cos(angle) *
+            .4,
+
+          vy:
+            Math.sin(angle) *
+            .4,
+
+          life:
+            35 +
+            Math.random() * 15,
+
+          maxLife:
+            50,
+
+          size:
+            2 +
+            Math.random() * 2,
+
+          color:
+            "#ffffff"
+
+        });
+      }
+    }
+
+
+    /* =====================================================
+       DRAW ROCKET
+    ===================================================== */
+
+    function drawRocket(
+      rocket
+    ) {
+
+      /* -----------------------------------------
+         TRAIL
+      ----------------------------------------- */
+
+      for (
+        let i = 0;
+        i < rocket.trail.length;
+        i++
+      ) {
+
+        const point =
+          rocket.trail[i];
+
+
+        const alpha =
+          i /
+          rocket.trail.length;
+
+
+        fireworksCtx.save();
+
+
+        fireworksCtx.globalAlpha =
+          alpha * .65;
+
+
+        fireworksCtx.beginPath();
+
+
+        fireworksCtx.arc(
+          point.x,
+          point.y,
+          1.2,
+          0,
+          Math.PI * 2
+        );
+
+
+        fireworksCtx.fillStyle =
+          rocket.color;
+
+
+        fireworksCtx.shadowBlur =
+          8;
+
+
+        fireworksCtx.shadowColor =
+          rocket.color;
+
+
+        fireworksCtx.fill();
+
+
+        fireworksCtx.restore();
+      }
+
+
+      /* -----------------------------------------
+         ROCKET HEAD
+      ----------------------------------------- */
+
+      fireworksCtx.save();
+
+
+      fireworksCtx.globalAlpha =
+        1;
+
+
+      fireworksCtx.beginPath();
+
+
+      fireworksCtx.arc(
+        rocket.x,
+        rocket.y,
+        2,
+        0,
+        Math.PI * 2
+      );
+
+
+      fireworksCtx.fillStyle =
+        "#ffffff";
+
+
+      fireworksCtx.shadowBlur =
+        15;
+
+
+      fireworksCtx.shadowColor =
+        rocket.color;
+
+
+      fireworksCtx.fill();
+
+
+      fireworksCtx.restore();
+    }
+
+
+    /* =====================================================
+       DRAW PARTICLE
+    ===================================================== */
+
+    function drawParticle(
+      p
+    ) {
+
+      const alpha =
+        Math.max(
+          0,
+          p.life /
+          p.maxLife
+        );
+
+
+      fireworksCtx.save();
+
+
+      fireworksCtx.globalAlpha =
+        alpha;
+
+
+      /* -----------------------------------------
+         TRAIL
+      ----------------------------------------- */
+
+      fireworksCtx.beginPath();
+
+
+      fireworksCtx.moveTo(
+        p.x,
+        p.y
+      );
+
+
+      fireworksCtx.lineTo(
+        p.x -
+        p.vx * 2.2,
+
+        p.y -
+        p.vy * 2.2
+      );
+
+
+      fireworksCtx.strokeStyle =
+        p.color;
+
+
+      fireworksCtx.lineWidth =
+        p.size;
+
+
+      fireworksCtx.shadowBlur =
+        8;
+
+
+      fireworksCtx.shadowColor =
+        p.color;
+
+
+      fireworksCtx.stroke();
+
+
+      /* -----------------------------------------
+         PARTICLE HEAD
+      ----------------------------------------- */
+
+      fireworksCtx.beginPath();
+
+
+      fireworksCtx.arc(
+        p.x,
+        p.y,
+        p.size,
+        0,
+        Math.PI * 2
+      );
+
+
+      fireworksCtx.fillStyle =
+        p.color;
+
+
+      fireworksCtx.shadowBlur =
+        12;
+
+
+      fireworksCtx.shadowColor =
+        p.color;
+
+
+      fireworksCtx.fill();
+
+
+      fireworksCtx.restore();
+    }
+
+
+    /* =====================================================
+       DRAW RING
+    ===================================================== */
+
+    function drawRing(
+      p
+    ) {
+
+      const progress =
+        1 -
+        p.life /
+        p.maxLife;
+
+
+      p.radius =
+        p.maxRadius *
+        progress;
+
+
+      const alpha =
+        1 -
+        progress;
+
+
+      fireworksCtx.save();
+
+
+      fireworksCtx.globalAlpha =
+        alpha * .7;
+
+
+      fireworksCtx.beginPath();
+
+
+      fireworksCtx.arc(
+        p.x,
+        p.y,
+        p.radius,
+        0,
+        Math.PI * 2
+      );
+
+
+      fireworksCtx.strokeStyle =
+        p.color;
+
+
+      fireworksCtx.lineWidth =
+        1.5;
+
+
+      fireworksCtx.shadowBlur =
+        12;
+
+
+      fireworksCtx.shadowColor =
+        p.color;
+
+
+      fireworksCtx.stroke();
+
+
+      fireworksCtx.restore();
+    }
+
+
+    /* =====================================================
+       DRAW FLASH
+    ===================================================== */
+
+    function drawFlash(
+      p
+    ) {
+
+      const progress =
+        1 -
+        p.life /
+        p.maxLife;
+
+
+      const radius =
+        p.radius +
+        progress * 20;
+
+
+      const alpha =
+        1 -
+        progress;
+
+
+      const glow =
+        fireworksCtx.createRadialGradient(
+          p.x,
+          p.y,
+          0,
+          p.x,
+          p.y,
+          radius
+        );
+
+
+      glow.addColorStop(
+        0,
+        `rgba(255,255,255,${alpha})`
+      );
+
+
+      glow.addColorStop(
+        .3,
+        `rgba(255,255,255,${alpha * .5})`
+      );
+
+
+      glow.addColorStop(
+        1,
+        "rgba(255,255,255,0)"
+      );
+
+
+      fireworksCtx.save();
+
+
+      fireworksCtx.fillStyle =
+        glow;
+
+
+      fireworksCtx.beginPath();
+
+
+      fireworksCtx.arc(
+        p.x,
+        p.y,
+        radius,
+        0,
+        Math.PI * 2
+      );
+
+
+      fireworksCtx.fill();
+
+
+      fireworksCtx.restore();
+    }
+
+
+    /* =====================================================
+       DRAW STAR
+    ===================================================== */
+
+    function drawStar(
+      p
+    ) {
+
+      const alpha =
+        Math.max(
+          0,
+          p.life /
+          p.maxLife
+        );
+
+
+      const size =
+        p.size *
+        (
+          .7 +
+          Math.sin(
+            p.life * .35
+          ) * .3
+        );
+
+
+      fireworksCtx.save();
+
+
+      fireworksCtx.globalAlpha =
+        alpha;
+
+
+      fireworksCtx.strokeStyle =
+        p.color;
+
+
+      fireworksCtx.lineWidth =
+        1.4;
+
+
+      fireworksCtx.shadowBlur =
+        12;
+
+
+      fireworksCtx.shadowColor =
+        p.color;
+
+
+      fireworksCtx.beginPath();
+
+
+      fireworksCtx.moveTo(
+        p.x - size,
+        p.y
+      );
+
+
+      fireworksCtx.lineTo(
+        p.x + size,
+        p.y
+      );
+
+
+      fireworksCtx.moveTo(
+        p.x,
+        p.y - size
+      );
+
+
+      fireworksCtx.lineTo(
+        p.x,
+        p.y + size
+      );
+
+
+      fireworksCtx.stroke();
+
+
+      fireworksCtx.restore();
+    }
+
+
+    /* =====================================================
+       FIREWORK ANIMATION
+    ===================================================== */
+
+    function animateFireworks() {
+
+      /*
+        ล้างเฉพาะ canvas พลุ
+      */
+
+      fireworksCtx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+      );
+
+
+      /* =========================================
+         ROCKETS
+      ========================================= */
+
+      for (
+        let i =
+          fireworks.length - 1;
+
+        i >= 0;
+
+        i--
+      ) {
+
+        const rocket =
+          fireworks[i];
+
+
+        rocket.x +=
+          rocket.vx;
+
+
+        rocket.y +=
+          rocket.vy;
+
+
+        rocket.vy +=
+          .075;
+
+
+        rocket.trail.push({
+
+          x:
+            rocket.x,
+
+          y:
+            rocket.y
+
+        });
+
+
+        if (
+          rocket.trail.length >
+          9
+        ) {
+
+          rocket.trail.shift();
+        }
+
+
+        drawRocket(
+          rocket
+        );
+
+
+        /*
+          ถึงจุดระเบิด
+        */
+
+        if (
+          rocket.y <=
+          rocket.targetY
+        ) {
+
+          explodeFirework(
+            rocket
+          );
+
+
+          fireworks.splice(
+            i,
+            1
+          );
+        }
+      }
+
+
+      /* =========================================
+         SPARKS
+      ========================================= */
+
+      for (
+        let i =
+          sparks.length - 1;
+
+        i >= 0;
+
+        i--
+      ) {
+
+        const p =
+          sparks[i];
+
+
+        /* ---------------------------------------
+           PARTICLE
+        --------------------------------------- */
+
+        if (
+          p.type ===
+          "particle"
+        ) {
+
+          p.x +=
+            p.vx;
+
+
+          p.y +=
+            p.vy;
+
+
+          p.vx *=
+            p.friction;
+
+
+          p.vy *=
+            p.friction;
+
+
+          p.vy +=
+            p.gravity;
+
+
+          p.life--;
+
+
+          drawParticle(
+            p
+          );
+        }
+
+
+        /* ---------------------------------------
+           RING
+        --------------------------------------- */
+
+        else if (
+          p.type ===
+          "ring"
+        ) {
+
+          p.life--;
+
+
+          drawRing(
+            p
+          );
+        }
+
+
+        /* ---------------------------------------
+           FLASH
+        --------------------------------------- */
+
+        else if (
+          p.type ===
+          "flash"
+        ) {
+
+          p.life--;
+
+
+          drawFlash(
+            p
+          );
+        }
+
+
+        /* ---------------------------------------
+           STAR
+        --------------------------------------- */
+
+        else if (
+          p.type ===
+          "star"
+        ) {
+
+          p.x +=
+            p.vx;
+
+
+          p.y +=
+            p.vy;
+
+
+          p.life--;
+
+
+          drawStar(
+            p
+          );
+        }
+
+
+        /* ---------------------------------------
+           REMOVE
+        --------------------------------------- */
+
+        if (
+          p.life <= 0
+        ) {
+
+          sparks.splice(
+            i,
+            1
+          );
+        }
+      }
+
+
+      /* =========================================
+         CONTINUE
+      ========================================= */
+
+      if (
+        fireworksRunning ||
+        fireworks.length > 0 ||
+        sparks.length > 0
+      ) {
+
+        requestAnimationFrame(
+          animateFireworks
+        );
+
+      } else {
+
+        fireworksAnimationStarted =
+          false;
+
+
+        fireworksCtx.clearRect(
+          0,
+          0,
+          window.innerWidth,
+          window.innerHeight
+        );
+      }
+    }
+
+
+    /* =====================================================
+       START FIREWORK SHOW
+    ===================================================== */
+
+    function startEpicFireworks() {
+
+      /*
+        ป้องกันการเรียกซ้ำ
+      */
+
+      if (
+        fireworksRunning
+      ) {
+
+        return;
+      }
+
+
+      fireworksRunning =
+        true;
+
+
+      fireworksEndTime =
+        performance.now() +
+        4800;
+
+
+      /*
+        เริ่ม animation loop
+      */
+
+      if (
+        !fireworksAnimationStarted
+      ) {
+
+        fireworksAnimationStarted =
+          true;
+
+
+        requestAnimationFrame(
+          animateFireworks
+        );
+      }
+
+
+      /*
+        ลูกแรก
+      */
+
+      createRocket();
+
+
+      /*
+        ยิงลูกใหม่ทุก 330ms
+      */
+
+      const launchTimer =
+        setInterval(
+          () => {
+
+            if (
+              performance.now() >
+              fireworksEndTime
+            ) {
+
+              clearInterval(
+                launchTimer
+              );
+
+
+              fireworksRunning =
+                false;
+
+
+              return;
+            }
+
+
+            createRocket();
+
+
+            /*
+              มีโอกาสยิงคู่
+            */
+
+            if (
+              Math.random() >
+              .55
+            ) {
+
+              setTimeout(
+                () => {
+
+                  if (
+                    fireworksRunning
+                  ) {
+
+                    createRocket();
+                  }
+
+                },
+                120
+              );
+            }
+
+          },
+          330
+        );
+
+
+      /*
+        หยุดการยิงหลัง 4.8 วินาที
+      */
+
+      setTimeout(
+        () => {
+
+          fireworksRunning =
+            false;
+
+        },
+        4800
+      );
+    }
+
+
+    /* =====================================================
+       LIGHTBOX
+    ===================================================== */
+
+    memoryPhoto.addEventListener(
+      "click",
+      function () {
+
+        if (!revealed) {
+
+          return;
+        }
+
+
+        lightboxImage.src =
+          memoryPhoto.src;
+
+
+        lightbox.classList.add(
+          "show"
+        );
+      }
+    );
+
+
+    lightbox.addEventListener(
+      "click",
+      function (event) {
+
+        if (
+          event.target ===
+          lightbox ||
+
+          event.target ===
+          lightboxClose
+        ) {
+
+          lightbox.classList.remove(
+            "show"
+          );
+        }
+      }
+    );
+
+
+    lightboxClose.addEventListener(
+      "click",
+      function () {
+
+        lightbox.classList.remove(
+          "show"
+        );
+      }
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (
+          event.key ===
+          "Escape"
+        ) {
+
+          lightbox.classList.remove(
+            "show"
+          );
+        }
+      }
+    );
+
+
+    /* =====================================================
+       BACKGROUND SNOW
+    ===================================================== */
+
+    function createSnow() {
+
+      snowLayer.innerHTML =
+        "";
+
+
+      const amount =
+        window.innerWidth < 600
+          ? 55
+          : 85;
+
+
+      for (
+        let i = 0;
+        i < amount;
+        i++
+      ) {
+
+        const snow =
+          document.createElement(
+            "div"
+          );
+
+
+        snow.className =
+          "snowflake";
+
+
+        snow.textContent =
+          Math.random() > .5
+            ? "❄"
+            : "•";
+
+
+        snow.style.left =
+          Math.random() * 100 +
+          "%";
+
+
+        snow.style.fontSize =
+          (
+            5 +
+            Math.random() * 10
+          ) + "px";
+
+
+        snow.style.opacity =
+          .3 +
+          Math.random() * .7;
+
+
+        snow.style.animationDuration =
+          (
+            5 +
+            Math.random() * 8
+          ) + "s";
+
+
+        snow.style.animationDelay =
+          (
+            -Math.random() * 10
+          ) + "s";
+
+
+        snowLayer.appendChild(
+          snow
+        );
+      }
+    }
+
+
+    /* =====================================================
+       RESIZE
+    ===================================================== */
+
+    window.addEventListener(
+      "resize",
+      function () {
+
+        resizeFrostCanvas();
+
+        resizeFireworks();
+
+        createSnow();
+      }
+    );
+
+
+    /* =====================================================
+       INITIALIZE
+    ===================================================== */
+
+    window.addEventListener(
+      "load",
+      function () {
+
+        resizeFrostCanvas();
+
+        resizeFireworks();
+
+        createSnow();
+
+      }
+    );
+
+
+    /* =====================================================
+       PHOTO LOAD
+    ===================================================== */
+
+    if (
+      memoryPhoto.complete
+    ) {
+
+      setTimeout(
+        () => {
+
+          resizeFrostCanvas();
+
+          resizeFireworks();
+
+        },
+        100
+      );
+
+    } else {
+
+      memoryPhoto.addEventListener(
+        "load",
+        function () {
+
+          resizeFrostCanvas();
+
+          resizeFireworks();
+
+        }
+      );
+    }
+
+  </script>
+
+</body>
+
+</html>
